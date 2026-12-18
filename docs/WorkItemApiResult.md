@@ -35,6 +35,7 @@ Name | Type | Description | Notes
 **created_by_id** | **str** | Unique identifier of the work item creator | 
 **is_deleted** | **bool** | Indicates whether the work item is marked as deleted | 
 **description** | **str, none_type** | Description of the work item | [optional] 
+**external_id** | **str, none_type** | External identifier of the work item from external systems | [optional] 
 **modified_date** | **datetime, none_type** | Modification date of the work item | [optional] 
 **modified_by_id** | **str, none_type** | Unique identifier of the work item modifier | [optional] 
 

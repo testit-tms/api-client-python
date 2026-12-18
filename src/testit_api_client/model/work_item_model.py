@@ -141,6 +141,7 @@ class WorkItemModel(ModelNormal):
             'iterations': ([IterationModel], none_type,),  # noqa: E501
             'modified_date': (datetime, none_type,),  # noqa: E501
             'modified_by_id': (str, none_type,),  # noqa: E501
+            'external_id': (str, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
         }
 
@@ -182,6 +183,7 @@ class WorkItemModel(ModelNormal):
         'iterations': 'iterations',  # noqa: E501
         'modified_date': 'modifiedDate',  # noqa: E501
         'modified_by_id': 'modifiedById',  # noqa: E501
+        'external_id': 'externalId',  # noqa: E501
         'description': 'description',  # noqa: E501
     }
 
@@ -260,6 +262,7 @@ class WorkItemModel(ModelNormal):
             iterations ([IterationModel], none_type): [optional]  # noqa: E501
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
         """
 
@@ -405,6 +408,7 @@ class WorkItemModel(ModelNormal):
             iterations ([IterationModel], none_type): [optional]  # noqa: E501
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
         """
 

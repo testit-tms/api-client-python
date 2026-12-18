@@ -133,9 +133,9 @@ class WorkItemApiResult(ModelNormal):
             'created_by_id': (str,),  # noqa: E501
             'is_deleted': (bool,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
+            'external_id': (str, none_type,),  # noqa: E501
             'modified_date': (datetime, none_type,),  # noqa: E501
             'modified_by_id': (str, none_type,),  # noqa: E501
-            'autoTestCases': ([str, none_type], none_type,),
         }
 
     @cached_property
@@ -175,9 +175,9 @@ class WorkItemApiResult(ModelNormal):
         'created_by_id': 'createdById',  # noqa: E501
         'is_deleted': 'isDeleted',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'external_id': 'externalId',  # noqa: E501
         'modified_date': 'modifiedDate',  # noqa: E501
         'modified_by_id': 'modifiedById',  # noqa: E501
-        'autoTestCases': 'autoTestCases',  # noqa: E501
     }
 
     read_only_vars = {
@@ -254,6 +254,7 @@ class WorkItemApiResult(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Description of the work item. [optional]  # noqa: E501
+            external_id (str, none_type): External identifier of the work item from external systems. [optional]  # noqa: E501
             modified_date (datetime, none_type): Modification date of the work item. [optional]  # noqa: E501
             modified_by_id (str, none_type): Unique identifier of the work item modifier. [optional]  # noqa: E501
         """
@@ -404,6 +405,7 @@ class WorkItemApiResult(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             description (str, none_type): Description of the work item. [optional]  # noqa: E501
+            external_id (str, none_type): External identifier of the work item from external systems. [optional]  # noqa: E501
             modified_date (datetime, none_type): Modification date of the work item. [optional]  # noqa: E501
             modified_by_id (str, none_type): Unique identifier of the work item modifier. [optional]  # noqa: E501
         """
