@@ -497,6 +497,105 @@
         }
       }
     },
+    "/api/v2/projects/{projectId}/auto-tests/import": {
+      "post": {
+        "tags": [
+          "Auto tests - Project"
+        ],
+        "summary": "Schedules import of auto tests JUnit XML report.",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The request model with collection of reports to import.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ScheduleAutoTestsReportImportsApiModel"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/autoTests/search": {
       "post": {
         "tags": [
@@ -8273,7 +8372,7 @@
         "description": "\nUse case\n\nUser runs method execution\n\nSystem search parameters\n\nSystem returns parameters models as groups (listed in the response example)",
         "parameters": [
           {
-            "name": "parameterKeyIds",
+            "name": "workItemParameterIds",
             "in": "query",
             "schema": {
               "uniqueItems": true,
@@ -18363,7 +18462,7 @@
           "TestPlans"
         ],
         "summary": "Clone TestPlan",
-        "description": "\nUse case\n\nUser sets test plan identifier\n\nUser runs method execution\n\nSystem clones test plan\n\nSystem returns test plan (listed in response example)",
+        "description": "\nUse case\n\nUser sets test plan identifier\n\nUser chooses whether to keep assigned testers\n\nUser runs method execution\n\nSystem clones test plan\n\nSystem returns test plan (listed in response example)",
         "operationId": "Clone",
         "parameters": [
           {
@@ -18378,6 +18477,20 @@
             "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
           }
         ],
+        "requestBody": {
+          "description": "Clone options. An empty body keeps the previous behavior —\ntesters of the copy are reset",
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CloneTestPlanApiModel"
+                  }
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Successful operation",
@@ -18812,212 +18925,6 @@
             }
           }
         }
-      }
-    },
-    "/api/v2/testPlans/{id}/workItems/withSections": {
-      "post": {
-        "tags": [
-          "TestPlans"
-        ],
-        "summary": "Add WorkItems to TestPlan with Sections as TestSuites",
-        "description": "\nUse case\n\nUser sets TestPlan identifier\n\nUser sets WorkItem identifiers (listed in request example)\n\nUser runs method execution\n\nSystem added WorkItems and Sections to TestPlan\n\nSystem returns no content response",
-        "operationId": "AddWorkItemsWithSections",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "Test plan internal (guid format) or global (int\nformat) identifier",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Internal (UUID) or global (integer) identifier"
-            },
-            "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "uniqueItems": true,
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "format": "uuid"
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Successful operation"
-          },
-          "400": {
-            "description": "\nTestPlan is locked\n\nSome of configurations do not exist in the project, or they are not active",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Update permission for TestPlan required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "\nCan't find a TestPlan with id\n\nSome of workItems do not exist",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Can't put a SharedSteps in the TestSuite",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": true
-      }
-    },
-    "/api/v2/testPlans/{id}/test-points/withSections": {
-      "post": {
-        "tags": [
-          "TestPlans"
-        ],
-        "summary": "Add test-points to TestPlan with sections",
-        "operationId": "AddTestPointsWithSections",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "Test plan internal (guid format) or global (int\nformat) identifier",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Internal (UUID) or global (integer) identifier"
-            },
-            "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-          }
-        ],
-        "requestBody": {
-          "description": "Filter object to retrieve work items for test-suite's project",
-          "content": {
-            "application/json": {
-              "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/WorkItemSelectModel"
-                  }
-                ],
-                "description": "Model containing options to filter work items"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Successful operation"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Update permission for test plan is required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Test suite with provided ID was not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Shared steps cannot be added to test suite",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": true
       }
     },
     "/api/v2/testPlans/{id}/autobalance": {
@@ -20128,178 +20035,6 @@
             }
           }
         }
-      }
-    },
-    "/api/v2/testPlans/{id}/testPoints/lastResults": {
-      "get": {
-        "tags": [
-          "TestPlans"
-        ],
-        "summary": "Get TestPoints with last result from TestPlan",
-        "description": "\nUse case\n\nUser sets test plan identifier\n\nUser sets filter (listed in request example)\n\nUser runs method execution\n\nSystem return test points with last result from test plan",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "description": "Test plan internal (guid format) or global (int\nformat) identifier",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "description": "Internal (UUID) or global (integer) identifier"
-            },
-            "example": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
-          },
-          {
-            "name": "testerId",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "Skip",
-            "in": "query",
-            "description": "Amount of items to be skipped (offset)",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "Take",
-            "in": "query",
-            "description": "Amount of items to be taken (limit)",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "OrderBy",
-            "in": "query",
-            "description": "SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "SearchField",
-            "in": "query",
-            "description": "Property name for searching",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "SearchValue",
-            "in": "query",
-            "description": "Value for searching",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful operation",
-            "headers": {
-              "Pagination-Skip": {
-                "description": "Skipped amount of items",
-                "schema": {
-                  "type": "integer"
-                }
-              },
-              "Pagination-Take": {
-                "description": "Taken items",
-                "schema": {
-                  "type": "integer"
-                }
-              },
-              "Pagination-Pages": {
-                "description": "Expected number of pages",
-                "schema": {
-                  "type": "integer"
-                }
-              },
-              "Pagination-Total-Items": {
-                "description": "Total count of items",
-                "schema": {
-                  "type": "integer"
-                }
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/TestPointWithLastResultResponseModel"
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Read permission for test plan required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "TestPlan not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Unprocessable Entity",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": true
       }
     },
     "/api/v2/testPlans/{id}/unlock/request": {
@@ -33452,20 +33187,6 @@
         },
         "additionalProperties": false
       },
-      "AssignAutoTestCaseIdApiModel": {
-        "required": [
-          "id"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique ID of the automated test case",
-            "format": "uuid"
-          }
-        },
-        "additionalProperties": false
-      },
       "AssignIterationApiModel": {
         "required": [
           "id",
@@ -33482,6 +33203,20 @@
           "id": {
             "type": "string",
             "description": "Iteration identifier, must be empty for new or changed iteration",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AssignRelatedTestCaseIdApiModel": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the related test case",
             "format": "uuid"
           }
         },
@@ -33762,14 +33497,17 @@
         "properties": {
           "userId": {
             "type": "string",
+            "description": "Identifier of the user.",
             "format": "uuid"
           },
           "userName": {
             "type": "string",
+            "description": "Name of the user. Absent when the user is not found.",
             "nullable": true
           },
           "dateTime": {
             "type": "string",
+            "description": "Date and time of the audit entry.",
             "format": "date-time"
           }
         },
@@ -33950,6 +33688,24 @@
             "description": "Stability percentage of the autotest",
             "format": "int32",
             "nullable": true
+          },
+          "autoTestCase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoTestCase"
+              }
+            ],
+            "description": "Auto test case linked with the autotest",
+            "nullable": true
+          },
+          "layer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LayerApiResult"
+              }
+            ],
+            "description": "Assigned layer of the autotest.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -34030,6 +33786,12 @@
           "globalId": {
             "type": "integer",
             "format": "int64"
+          },
+          "autoTestCaseGlobalId": {
+            "type": "integer",
+            "description": "Global identifier of the auto test case work item linked with the autotest",
+            "format": "int64",
+            "nullable": true
           },
           "isDeleted": {
             "type": "boolean"
@@ -34181,29 +33943,30 @@
         },
         "additionalProperties": false
       },
-      "AutoTestCaseApiModel": {
+      "AutoTestCase": {
         "required": [
-          "id"
+          "globalId"
         ],
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier of the automated test case",
-            "format": "uuid"
+          "globalId": {
+            "type": "integer",
+            "description": "Global ID of the auto test case",
+            "format": "int64"
           }
         },
         "additionalProperties": false
       },
-      "AutoTestCaseResult": {
+      "AutoTestCaseModel": {
         "required": [
-          "id"
+          "globalId"
         ],
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
+          "globalId": {
+            "type": "integer",
+            "description": "Global ID of the auto test case",
+            "format": "int64"
           }
         },
         "additionalProperties": false
@@ -34323,6 +34086,15 @@
           "isFlaky": {
             "type": "boolean",
             "description": "Indicates if the autotest is marked as flaky",
+            "nullable": true
+          },
+          "layer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LayerApiModel"
+              }
+            ],
+            "description": "Layer of the autotest. Assigns layer by rules if omitted.",
             "nullable": true
           },
           "steps": {
@@ -34593,6 +34365,33 @@
             },
             "description": "Specifies an autotest tags to exclude",
             "nullable": true
+          },
+          "layers": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Specifies auto test layers to search for",
+            "nullable": true
+          },
+          "layerSources": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LayerSource"
+            },
+            "description": "Specifies list of auto test layer sources to search for",
+            "nullable": true
+          },
+          "autoTestCaseIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Specifies auto test case IDs to search for",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -34735,6 +34534,28 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "layerSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LayerSource"
+            },
+            "nullable": true
+          },
+          "autoTestCaseIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -34772,6 +34593,29 @@
           }
         },
         "additionalProperties": false
+      },
+      "AutoTestLayerModel": {
+        "required": [
+          "name",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the test pyramid layer."
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LayerSource"
+              }
+            ],
+            "description": "Source of the test pyramid layer."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Model of auto test layer for use in responses."
       },
       "AutoTestModel": {
         "required": [
@@ -34872,6 +34716,24 @@
             "type": "integer",
             "description": "Stability percentage of the autotest",
             "format": "int32",
+            "nullable": true
+          },
+          "autoTestCase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoTestCaseModel"
+              }
+            ],
+            "description": "Auto test case linked with the autotest",
+            "nullable": true
+          },
+          "layer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AutoTestLayerModel"
+              }
+            ],
+            "description": "Assigned layer of the autotest.",
             "nullable": true
           },
           "externalId": {
@@ -35228,7 +35090,7 @@
           },
           "testRunsRetentionPeriodDays": {
             "maximum": 1000,
-            "minimum": 0,
+            "minimum": 1,
             "type": "integer",
             "description": " The retention period in days for test runs. After this period,\noutdated test runs may be archived based on project settings",
             "format": "int32",
@@ -35236,7 +35098,7 @@
           },
           "maxActiveTestRunsCount": {
             "maximum": 10000,
-            "minimum": 0,
+            "minimum": 1,
             "type": "integer",
             "description": "Maximum number of active test runs to keep. When this limit is exceeded,\nolder test runs are automatically archived",
             "format": "int32",
@@ -35761,6 +35623,10 @@
         ],
         "type": "object",
         "properties": {
+          "globalId": {
+            "type": "integer",
+            "format": "int64"
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -35769,15 +35635,16 @@
             "type": "string",
             "format": "uuid"
           },
-          "name": {
-            "type": "string"
-          },
           "externalId": {
             "type": "string"
           },
-          "globalId": {
+          "name": {
+            "type": "string"
+          },
+          "autoTestCaseGlobalId": {
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -36160,6 +36027,15 @@
           "isFlaky": {
             "type": "boolean",
             "description": "Indicates if the autotest is marked as flaky",
+            "nullable": true
+          },
+          "layer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LayerApiModel"
+              }
+            ],
+            "description": "Layer of the autotest. Assigns layer by rules if omitted.",
             "nullable": true
           },
           "resetLayer": {
@@ -36555,7 +36431,10 @@
           "DeleteCompletedJobs",
           "CopySections",
           "DeleteSection",
-          "ImportAutoTestsReport"
+          "ImportAutoTestsReport",
+          "AnalyzeAutoTestLayers",
+          "ActualizeWorkItemIterations",
+          "ActualizeWorkItemParameters"
         ],
         "type": "string"
       },
@@ -36585,6 +36464,19 @@
           "newValue": {
             "type": "boolean",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CloneTestPlanApiModel": {
+        "required": [
+          "keepTesters"
+        ],
+        "type": "object",
+        "properties": {
+          "keepTesters": {
+            "type": "boolean",
+            "description": "Transfer testers of the source test plan test points to the copy.\nInactive users (deleted or blocked) are not transferred.\nDefaults to false — testers are reset"
           }
         },
         "additionalProperties": false
@@ -37632,7 +37524,9 @@
       },
       "CreateProjectApiModel": {
         "required": [
-          "name"
+          "name",
+          "testCaseCoverageMode",
+          "testStrategy"
         ],
         "type": "object",
         "properties": {
@@ -37656,6 +37550,20 @@
             "description": "Identifier of the workflow project should use",
             "format": "uuid",
             "nullable": true
+          },
+          "testStrategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestStrategy"
+              }
+            ]
+          },
+          "testCaseCoverageMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestCaseCoverageMode"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -37806,10 +37714,18 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "description": "Key value pair of test plan custom attributes"
+          },
+          "url": {
+            "type": "string",
+            "description": "Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.",
+            "nullable": true
+          },
+          "bindDefectsToExternalIssueEnabled": {
+            "type": "boolean",
+            "description": "Indicates whether created defects are linked to the test plan external issue.\nNull leaves the existing setting unchanged; when set to true, Url must be specified as well;\nfalse disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.",
+            "nullable": true
           },
           "testSuite": {
             "allOf": [
@@ -38292,6 +38208,14 @@
             "description": "Set of automated tests linked to the work item",
             "nullable": true
           },
+          "relatedWorkItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignRelatedTestCaseIdApiModel"
+            },
+            "description": "Set of related test cases linked to the work item.\nIf the current work item is manual test case, the field contains related auto test cases.\nIf the current work item is auto test case, the field is ignored.",
+            "nullable": true
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -38336,39 +38260,6 @@
             "minLength": 1,
             "type": "string",
             "description": "Text of the comment"
-          }
-        },
-        "additionalProperties": false
-      },
-      "CreateWorkItemPreviewsApiModel": {
-        "required": [
-          "previews",
-          "sectionId"
-        ],
-        "type": "object",
-        "properties": {
-          "sectionId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "previews": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkItemPreviewApiModel"
-            }
-          },
-          "attributes": {
-            "type": "object",
-            "additionalProperties": { },
-            "nullable": true
-          },
-          "link": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PreviewsIssueLinkApiModel"
-              }
-            ],
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -38480,6 +38371,10 @@
         "additionalProperties": false
       },
       "CustomAttributeChangeModel": {
+        "required": [
+          "newValue",
+          "oldValue"
+        ],
         "type": "object",
         "properties": {
           "type": {
@@ -38494,12 +38389,8 @@
             "type": "string",
             "nullable": true
           },
-          "oldValue": {
-            "nullable": true
-          },
-          "newValue": {
-            "nullable": true
-          }
+          "oldValue": { },
+          "newValue": { }
         },
         "additionalProperties": false
       },
@@ -39076,7 +38967,8 @@
           "options",
           "user",
           "multipleOptions",
-          "checkbox"
+          "checkbox",
+          "numeric"
         ],
         "type": "string"
       },
@@ -39087,7 +38979,8 @@
           "options",
           "user",
           "multipleOptions",
-          "checkbox"
+          "checkbox",
+          "numeric"
         ],
         "type": "string"
       },
@@ -39163,6 +39056,8 @@
           "isDeleted",
           "isFavorite",
           "name",
+          "testCaseCoverageMode",
+          "testStrategy",
           "type",
           "workflowId",
           "workItemsCount"
@@ -39275,6 +39170,22 @@
             "type": "string",
             "description": "ID of the workflow used in project",
             "format": "uuid"
+          },
+          "testStrategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestStrategy"
+              }
+            ],
+            "description": "Test strategy of the project"
+          },
+          "testCaseCoverageMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestCaseCoverageMode"
+              }
+            ],
+            "description": "Coverage mode of test cases of the project"
           }
         },
         "additionalProperties": false
@@ -39347,16 +39258,17 @@
           },
           "values": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           }
         },
         "additionalProperties": false
       },
       "ExternalFormFieldModel": {
         "required": [
-          "isCustomValueAllowed"
+          "defaultValue",
+          "isCustomValueAllowed",
+          "max",
+          "min"
         ],
         "type": "object",
         "properties": {
@@ -39380,9 +39292,7 @@
             "type": "string",
             "nullable": true
           },
-          "defaultValue": {
-            "nullable": true
-          },
+          "defaultValue": { },
           "isCustomValueAllowed": {
             "type": "boolean"
           },
@@ -39408,12 +39318,8 @@
             "type": "boolean",
             "nullable": true
           },
-          "min": {
-            "nullable": true
-          },
-          "max": {
-            "nullable": true
-          }
+          "min": { },
+          "max": { }
         },
         "additionalProperties": false
       },
@@ -40040,17 +39946,17 @@
       },
       "FailureCategoryGroupApiResult": {
         "required": [
-          "count"
+          "count",
+          "displayFieldValue",
+          "fieldValue"
         ],
         "type": "object",
         "properties": {
           "fieldValue": {
-            "description": "Group field value",
-            "nullable": true
+            "description": "Group field value"
           },
           "displayFieldValue": {
-            "description": "Group display field value",
-            "nullable": true
+            "description": "Group display field value"
           },
           "count": {
             "type": "integer",
@@ -40306,6 +40212,7 @@
         "required": [
           "createdById",
           "createdDate",
+          "fieldsToShow",
           "id",
           "isDeleted",
           "name",
@@ -40343,9 +40250,7 @@
             "type": "string",
             "format": "uuid"
           },
-          "fieldsToShow": {
-            "nullable": true
-          },
+          "fieldsToShow": { },
           "name": {
             "type": "string"
           },
@@ -40377,73 +40282,6 @@
           "NotIn"
         ],
         "type": "string"
-      },
-      "GenerateWorkItemPreviewsApiModel": {
-        "required": [
-          "externalServiceId",
-          "previewLimit",
-          "temperature"
-        ],
-        "type": "object",
-        "properties": {
-          "externalServiceId": {
-            "type": "string",
-            "description": "The ID of the external AI service to be used for generation.",
-            "format": "uuid"
-          },
-          "issueKey": {
-            "maxLength": 255,
-            "minLength": 0,
-            "type": "string",
-            "description": "The key of the issue in an issue tracker (e.g., JIRA-123).",
-            "nullable": true
-          },
-          "userContext": {
-            "maxLength": 30000,
-            "minLength": 0,
-            "type": "string",
-            "description": "Additional user context or description of the issue if no issue key is provided.",
-            "nullable": true
-          },
-          "temperature": {
-            "maximum": 1,
-            "minimum": 0,
-            "type": "number",
-            "description": "Controls randomness of the AI model output.",
-            "format": "float"
-          },
-          "previewLimit": {
-            "maximum": 30,
-            "minimum": 1,
-            "type": "integer",
-            "description": "Number of work item previews to generate.",
-            "format": "int32"
-          }
-        },
-        "additionalProperties": false
-      },
-      "GenerateWorkItemPreviewsApiResult": {
-        "required": [
-          "previews"
-        ],
-        "type": "object",
-        "properties": {
-          "previews": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkItemPreviewApiModel"
-            }
-          },
-          "link": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/PreviewsIssueLinkApiResult"
-              }
-            ],
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
       },
       "GetAIServiceModelsApiModel": {
         "type": "object",
@@ -41810,11 +41648,12 @@
         "additionalProperties": false
       },
       "Operation": {
+        "required": [
+          "value"
+        ],
         "type": "object",
         "properties": {
-          "value": {
-            "nullable": true
-          },
+          "value": { },
           "path": {
             "type": "string",
             "nullable": true
@@ -42045,6 +41884,7 @@
       "ParameterShortModel": {
         "required": [
           "id",
+          "isDeleted",
           "name",
           "parameterKeyId",
           "projectIds",
@@ -42064,6 +41904,10 @@
           "parameterKeyId": {
             "type": "string",
             "format": "uuid"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Indicates that the parameter option is deleted"
           },
           "value": {
             "maxLength": 1500,
@@ -42148,40 +41992,6 @@
         },
         "additionalProperties": false
       },
-      "PreviewsIssueLinkApiModel": {
-        "required": [
-          "title",
-          "url"
-        ],
-        "type": "object",
-        "properties": {
-          "title": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "url": {
-            "minLength": 1,
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
-      "PreviewsIssueLinkApiResult": {
-        "required": [
-          "title",
-          "url"
-        ],
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string"
-          },
-          "url": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
-      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -42218,6 +42028,8 @@
           "isDeleted",
           "isFavorite",
           "name",
+          "testCaseCoverageMode",
+          "testStrategy",
           "type",
           "workflowId",
           "workItemsCount"
@@ -42314,6 +42126,22 @@
             "type": "string",
             "description": "ID of the workflow used in project",
             "format": "uuid"
+          },
+          "testStrategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestStrategy"
+              }
+            ],
+            "description": "Test strategy of the project"
+          },
+          "testCaseCoverageMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestCaseCoverageMode"
+              }
+            ],
+            "description": "Coverage mode of test cases of the project"
           }
         },
         "additionalProperties": false
@@ -42513,11 +42341,13 @@
         "additionalProperties": false
       },
       "ProjectExternalServiceSettingsApiResult": {
+        "required": [
+          "settings"
+        ],
         "type": "object",
         "properties": {
           "settings": {
-            "description": "External service settings",
-            "nullable": true
+            "description": "External service settings"
           }
         },
         "additionalProperties": false
@@ -43156,6 +42986,74 @@
               "$ref": "#/components/schemas/ProjectTypeModel"
             },
             "description": "Collection of project types to search for",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RelatedTestCaseApiModel": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the related test case",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RelatedTestCaseResult": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RelatedWorkItemChangeViewModel": {
+        "required": [
+          "globalId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "globalId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "externalId": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RelatedWorkItemChangeViewModelArrayChangedFieldViewModel": {
+        "type": "object",
+        "properties": {
+          "oldValue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelatedWorkItemChangeViewModel"
+            },
+            "nullable": true
+          },
+          "newValue": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelatedWorkItemChangeViewModel"
+            },
             "nullable": true
           }
         },
@@ -44458,6 +44356,15 @@
             "description": "Nested shared steps are allowed",
             "nullable": true
           },
+          "steps": {
+            "title": "Nested steps",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StepModel"
+            },
+            "description": "Filled for auto test cases from the linked autotest",
+            "nullable": true
+          },
           "id": {
             "title": "Step unique internal identifier",
             "type": "string",
@@ -44822,6 +44729,13 @@
         },
         "additionalProperties": false
       },
+      "TestCaseCoverageMode": {
+        "enum": [
+          "SingleAutoTestCase",
+          "MultipleAutoTestCases"
+        ],
+        "type": "string"
+      },
       "TestPlanApiResult": {
         "required": [
           "attributes",
@@ -44912,9 +44826,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           },
           "createdDate": {
             "type": "string",
@@ -45069,6 +44981,22 @@
             "nullable": true
           },
           "hasAutomaticDurationTimer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BooleanNullableChangedFieldViewModel"
+              }
+            ],
+            "nullable": true
+          },
+          "url": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StringChangedFieldViewModel"
+              }
+            ],
+            "nullable": true
+          },
+          "bindDefectsToExternalIssueEnabled": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/BooleanNullableChangedFieldViewModel"
@@ -45364,6 +45292,21 @@
             },
             "nullable": true
           },
+          "url": {
+            "title": "Url of the issue-tracker issue linked to the test plan",
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true,
+            "example": "https://tracker.mycompany.com/TEST/PROJECT-1"
+          },
+          "bindDefectsToExternalIssueEnabled": {
+            "title": "Indicates whether created defects are linked to the test plan external issue",
+            "type": "boolean",
+            "description": "Null does not change the setting, false disables the linking",
+            "nullable": true,
+            "example": true
+          },
           "name": {
             "title": "Test plan name",
             "maxLength": 450,
@@ -45426,9 +45369,7 @@
           "attributes": {
             "title": "Key value pair of test plan custom attributes",
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           }
         },
         "additionalProperties": false
@@ -45783,12 +45724,8 @@
         ],
         "type": "object",
         "properties": {
-          "fieldValue": {
-            "nullable": true
-          },
-          "displayFieldValue": {
-            "nullable": true
-          },
+          "fieldValue": { },
+          "displayFieldValue": { },
           "count": {
             "type": "integer",
             "format": "int32"
@@ -46074,6 +46011,26 @@
               "format": "uuid"
             },
             "description": "Specifies a work item last editor IDs to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Specifies inquiry filter over result.",
             "nullable": true
           }
         },
@@ -46418,6 +46375,7 @@
           "section",
           "state",
           "tags",
+          "type",
           "versionId",
           "versionNumber"
         ],
@@ -46475,6 +46433,13 @@
           },
           "isAutomated": {
             "type": "boolean"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkItemEntityTypeApiModel"
+              }
+            ]
           },
           "name": {
             "type": "string"
@@ -46622,6 +46587,21 @@
             },
             "nullable": true
           },
+          "url": {
+            "title": "Url of the issue-tracker issue linked to the test plan",
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true,
+            "example": "https://tracker.mycompany.com/TEST/PROJECT-1"
+          },
+          "bindDefectsToExternalIssueEnabled": {
+            "title": "Indicates whether created defects are linked to the test plan external issue",
+            "type": "boolean",
+            "description": "Null does not change the setting, false disables the linking",
+            "nullable": true,
+            "example": true
+          },
           "name": {
             "title": "Test plan name",
             "maxLength": 450,
@@ -46684,9 +46664,7 @@
           "attributes": {
             "title": "Key value pair of test plan custom attributes",
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           }
         },
         "additionalProperties": false
@@ -46801,6 +46779,21 @@
             },
             "nullable": true
           },
+          "url": {
+            "title": "Url of the issue-tracker issue linked to the test plan",
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true,
+            "example": "https://tracker.mycompany.com/TEST/PROJECT-1"
+          },
+          "bindDefectsToExternalIssueEnabled": {
+            "title": "Indicates whether created defects are linked to the test plan external issue",
+            "type": "boolean",
+            "description": "Null does not change the setting, false disables the linking",
+            "nullable": true,
+            "example": true
+          },
           "name": {
             "title": "Test plan name",
             "maxLength": 450,
@@ -46863,9 +46856,7 @@
           "attributes": {
             "title": "Key value pair of test plan custom attributes",
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           }
         },
         "additionalProperties": false
@@ -48016,159 +48007,6 @@
         ],
         "type": "string"
       },
-      "TestPointWithLastResultResponseModel": {
-        "required": [
-          "createdById",
-          "duration",
-          "id",
-          "isAutomated",
-          "priority",
-          "sectionId",
-          "sourceType",
-          "testSuiteId",
-          "workItemId"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "workItemName": {
-            "type": "string",
-            "nullable": true
-          },
-          "isAutomated": {
-            "type": "boolean"
-          },
-          "testerId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "workItemId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "configurationId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "testSuiteId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "lastTestResult": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LastTestResultModel"
-              }
-            ],
-            "nullable": true
-          },
-          "status": {
-            "type": "string",
-            "nullable": true,
-            "deprecated": true
-          },
-          "statusModel": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/TestStatusApiResult"
-              }
-            ],
-            "nullable": true
-          },
-          "workItemGlobalId": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": true
-          },
-          "workItemEntityTypeName": {
-            "type": "string",
-            "nullable": true
-          },
-          "sectionId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "sectionName": {
-            "type": "string",
-            "nullable": true
-          },
-          "createdDate": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "modifiedDate": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
-          },
-          "createdById": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "modifiedById": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
-          },
-          "attributes": {
-            "type": "object",
-            "additionalProperties": { },
-            "nullable": true
-          },
-          "tagNames": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          },
-          "duration": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "priority": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WorkItemPriorityModel"
-              }
-            ]
-          },
-          "sourceType": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/WorkItemSourceTypeModel"
-              }
-            ]
-          },
-          "testSuiteNameBreadCrumbs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          },
-          "groupCount": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "iteration": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/IterationModel"
-              }
-            ],
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "TestPointsExtractionModel": {
         "type": "object",
         "properties": {
@@ -49191,7 +49029,7 @@
             "nullable": true
           },
           "durationInMs": {
-            "maximum": 86400000,
+            "maximum": 43200000000,
             "minimum": 0,
             "type": "integer",
             "format": "int64",
@@ -49199,7 +49037,7 @@
             "deprecated": true
           },
           "duration": {
-            "maximum": 86400000,
+            "maximum": 43200000000,
             "minimum": 0,
             "type": "integer",
             "format": "int64",
@@ -50838,10 +50676,12 @@
         "properties": {
           "id": {
             "type": "string",
+            "description": "Identifier of the test status.",
             "format": "uuid"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name of the test status."
           },
           "type": {
             "allOf": [
@@ -50849,16 +50689,19 @@
                 "$ref": "#/components/schemas/TestStatusApiType"
               }
             ],
-            "description": "Collection of possible status types"
+            "description": "Type of the test status."
           },
           "isSystem": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Indicates whether the test status is a system one."
           },
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Code of the test status."
           },
           "description": {
             "type": "string",
+            "description": "Description of the test status.",
             "nullable": true
           }
         },
@@ -51022,6 +50865,7 @@
         "required": [
           "code",
           "id",
+          "isSystem",
           "name",
           "type"
         ],
@@ -51047,6 +50891,10 @@
               }
             ],
             "description": "Type of the test status (e.g., Passed, Failed)."
+          },
+          "isSystem": {
+            "type": "boolean",
+            "description": "Identifies test status as system."
           }
         },
         "additionalProperties": false
@@ -51058,6 +50906,14 @@
           "Incomplete",
           "Succeeded",
           "Pending"
+        ],
+        "type": "string"
+      },
+      "TestStrategy": {
+        "enum": [
+          "Manual",
+          "Auto",
+          "Hybrid"
         ],
         "type": "string"
       },
@@ -51597,6 +51453,16 @@
             "description": "Collection of section identifiers",
             "nullable": true
           },
+          "namespaceIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Collection of namespace identifiers",
+            "nullable": true
+          },
           "createdByIds": {
             "uniqueItems": true,
             "type": "array",
@@ -51747,6 +51613,39 @@
               }
             ],
             "description": "Specifies work item filter by its external metadata",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },
@@ -52116,7 +52015,9 @@
       "UpdateProjectApiModel": {
         "required": [
           "id",
-          "name"
+          "name",
+          "testCaseCoverageMode",
+          "testStrategy"
         ],
         "type": "object",
         "properties": {
@@ -52145,6 +52046,20 @@
             "description": "Identifier of the workflow project should use",
             "format": "uuid",
             "nullable": true
+          },
+          "testStrategy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestStrategy"
+              }
+            ]
+          },
+          "testCaseCoverageMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestCaseCoverageMode"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -52274,9 +52189,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            },
+            "additionalProperties": { },
             "description": "Key value pair of test plan custom attributes",
             "nullable": true
           },
@@ -52286,6 +52199,16 @@
               "$ref": "#/components/schemas/TagApiModel"
             },
             "description": "Test plan tag names collection",
+            "nullable": true
+          },
+          "url": {
+            "type": "string",
+            "description": "Url of the task-tracker issue linked to the test plan.\nNull leaves the existing link and the issue relation unchanged;\nset BindDefectsToExternalIssueEnabled to false to remove them.",
+            "nullable": true
+          },
+          "bindDefectsToExternalIssueEnabled": {
+            "type": "boolean",
+            "description": "Indicates whether created defects are linked to the test plan external issue.\nNull leaves the existing setting unchanged; when set to true, Url must be specified as well;\nfalse disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.",
             "nullable": true
           }
         },
@@ -52424,6 +52347,14 @@
             "description": "Set of automated tests linked to the work item",
             "nullable": true
           },
+          "relatedWorkItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssignRelatedTestCaseIdApiModel"
+            },
+            "description": "Set of related test cases linked to the work item.\nIf the current work item is manual test case, the field contains related auto test cases.\nIf the current work item is auto test case, the field is ignored.",
+            "nullable": true
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -52446,6 +52377,25 @@
               "$ref": "#/components/schemas/WorkItemParameterKeyApiModel"
             },
             "description": "Set of parameter keys associated with the work item",
+            "nullable": true
+          },
+          "layerName": {
+            "type": "string",
+            "description": "Name of test pyramid layer associated with the work item",
+            "nullable": true
+          },
+          "layerSource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LayerSource"
+              }
+            ],
+            "description": "Source of test pyramid layer associated with the work item",
+            "nullable": true
+          },
+          "resetLayer": {
+            "type": "boolean",
+            "description": "Reset current test pyramid layer associated with the work item and re-evaluates it",
             "nullable": true
           }
         },
@@ -52524,10 +52474,12 @@
         "properties": {
           "id": {
             "type": "string",
+            "description": "Identifier of the user.",
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "description": "Name of the user. Absent when the user is not found.",
             "nullable": true
           }
         },
@@ -52999,10 +52951,12 @@
       },
       "WebhookResponse": {
         "required": [
+          "requestBody",
           "requestMeta",
           "responseBody",
           "responseMeta",
-          "statusCode"
+          "statusCode",
+          "uri"
         ],
         "type": "object",
         "properties": {
@@ -53019,13 +52973,16 @@
             "nullable": true
           },
           "requestMeta": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "responseBody": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "responseMeta": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -53231,6 +53188,7 @@
           "preconditionSteps",
           "priority",
           "projectId",
+          "relatedWorkItems",
           "sectionId",
           "sectionPostconditionSteps",
           "sectionPreconditionSteps",
@@ -53327,6 +53285,16 @@
           "isAutomated": {
             "type": "boolean"
           },
+          "mustBeApproved": {
+            "type": "boolean",
+            "description": "Indicates whether the work item has related manual tests with changes\nawaiting approval. Computed for auto test cases only; null for other\nwork item types.",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item from external systems",
+            "nullable": true
+          },
           "attributes": {
             "type": "object",
             "additionalProperties": { },
@@ -53388,6 +53356,22 @@
             },
             "description": "Automated tests associated with the work item"
           },
+          "relatedWorkItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelatedTestCaseApiModel"
+            },
+            "description": "Set of related test cases linked to the work item.\nIf the current work item is manual test case, the field contains related auto test cases.\nIf the current work item is auto test case, the field contains related manual test cases."
+          },
+          "layer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WorkItemLayerApiResult"
+              }
+            ],
+            "description": "Test pyramid layer of the work item",
+            "nullable": true
+          },
           "attachments": {
             "type": "array",
             "items": {
@@ -53441,6 +53425,11 @@
           "isDeleted": {
             "type": "boolean",
             "description": "Indicates whether the work item is marked as deleted"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Full namespace of the work item",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -53696,6 +53685,14 @@
                 "$ref": "#/components/schemas/GuidNullableChangedFieldViewModel"
               }
             ]
+          },
+          "relatedWorkItems": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RelatedWorkItemChangeViewModelArrayChangedFieldViewModel"
+              }
+            ],
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -53747,7 +53744,8 @@
         "enum": [
           "TestCases",
           "CheckLists",
-          "SharedSteps"
+          "SharedSteps",
+          "AutoTestCases"
         ],
         "type": "string"
       },
@@ -54041,6 +54039,16 @@
             "description": "Collection of section identifiers",
             "nullable": true
           },
+          "namespaceIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Collection of namespace identifiers",
+            "nullable": true
+          },
           "createdByIds": {
             "uniqueItems": true,
             "type": "array",
@@ -54201,6 +54209,48 @@
             },
             "description": "Specifies auto test case layers to search for",
             "nullable": true
+          },
+          "layerSources": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LayerSource"
+            },
+            "description": "Specifies list of auto test case layer sources to search for",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -54296,6 +54346,16 @@
               "format": "uuid"
             },
             "description": "Collection of section identifiers",
+            "nullable": true
+          },
+          "namespaceIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Collection of namespace identifiers",
             "nullable": true
           },
           "createdByIds": {
@@ -54449,6 +54509,39 @@
             ],
             "description": "Specifies work item filter by its external metadata",
             "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -54487,14 +54580,13 @@
       },
       "WorkItemGroupModel": {
         "required": [
+          "key",
           "size",
           "workItems"
         ],
         "type": "object",
         "properties": {
-          "key": {
-            "nullable": true
-          },
+          "key": { },
           "size": {
             "type": "integer",
             "format": "int32"
@@ -54874,6 +54966,16 @@
             "description": "Collection of section identifiers",
             "nullable": true
           },
+          "namespaceIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Collection of namespace identifiers",
+            "nullable": true
+          },
           "createdByIds": {
             "uniqueItems": true,
             "type": "array",
@@ -55024,6 +55126,39 @@
               }
             ],
             "description": "Specifies work item filter by its external metadata",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },
@@ -55131,6 +55266,13 @@
             },
             "nullable": true
           },
+          "relatedWorkItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelatedTestCaseResult"
+            },
+            "nullable": true
+          },
           "attachments": {
             "title": "Collection of attachments which relates to workitem",
             "type": "array",
@@ -55213,6 +55355,22 @@
             "format": "int64",
             "example": 1000
           },
+          "externalId": {
+            "title": "External identifier of the work item from external systems",
+            "type": "string",
+            "nullable": true
+          },
+          "namespace": {
+            "title": "Full namespace of the work item",
+            "type": "string",
+            "nullable": true
+          },
+          "mustBeApproved": {
+            "title": "Indicates whether the autotest is linked to a manual test with changes awaiting approval (AutoTestCases only)",
+            "type": "boolean",
+            "nullable": true,
+            "example": true
+          },
           "id": {
             "title": "Workitem internal identifier",
             "type": "string",
@@ -55287,9 +55445,7 @@
           "attributes": {
             "title": "Key value pair of custom workitem attributes",
             "type": "object",
-            "additionalProperties": {
-              "nullable": true
-            }
+            "additionalProperties": { }
           },
           "tags": {
             "title": "Collection of workitem tags",
@@ -55358,74 +55514,36 @@
       },
       "WorkItemParameterKeyApiResult": {
         "required": [
-          "id"
+          "id",
+          "isDeleted"
         ],
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Indicates that the parameter is deleted"
           }
         },
         "additionalProperties": false
       },
       "WorkItemParameterKeyModel": {
         "required": [
-          "id"
+          "id",
+          "isDeleted"
         ],
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid"
-          }
-        },
-        "additionalProperties": false
-      },
-      "WorkItemPreviewApiModel": {
-        "required": [
-          "description",
-          "name",
-          "steps"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "minLength": 1,
-            "type": "string"
           },
-          "description": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "steps": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/WorkItemPreviewStepApiModel"
-            }
-          }
-        },
-        "additionalProperties": false
-      },
-      "WorkItemPreviewStepApiModel": {
-        "required": [
-          "action",
-          "expected",
-          "number"
-        ],
-        "type": "object",
-        "properties": {
-          "number": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "action": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "expected": {
-            "minLength": 1,
-            "type": "string"
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Indicates that the parameter is deleted"
           }
         },
         "additionalProperties": false
@@ -55526,6 +55644,16 @@
               "format": "uuid"
             },
             "description": "Collection of section identifiers",
+            "nullable": true
+          },
+          "namespaceIds": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Collection of namespace identifiers",
             "nullable": true
           },
           "createdByIds": {
@@ -55678,6 +55806,39 @@
               }
             ],
             "description": "Specifies work item filter by its external metadata",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },
@@ -55888,7 +56049,8 @@
             "items": {
               "$ref": "#/components/schemas/IterationApiResult"
             },
-            "description": "Set of iterations related to Work Item"
+            "description": "Set of iterations related to Work Item.\nIncomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.",
+            "deprecated": true
           },
           "links": {
             "type": "array",
@@ -56192,7 +56354,8 @@
         "enum": [
           "TestCases",
           "CheckLists",
-          "SharedSteps"
+          "SharedSteps",
+          "AutoTestCases"
         ],
         "type": "string"
       },

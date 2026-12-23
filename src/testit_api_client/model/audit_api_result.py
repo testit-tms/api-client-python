@@ -102,8 +102,8 @@ class AuditApiResult(ModelNormal):
         """AuditApiResult - a model defined in OpenAPI
 
         Args:
-            user_id (str):
-            date_time (datetime):
+            user_id (str): Identifier of the user.
+            date_time (datetime): Date and time of the audit entry.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -136,7 +136,7 @@ class AuditApiResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            user_name (str, none_type): [optional]  # noqa: E501
+            user_name (str, none_type): Name of the user. Absent when the user is not found.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -194,8 +194,8 @@ class AuditApiResult(ModelNormal):
         """AuditApiResult - a model defined in OpenAPI
 
         Args:
-            user_id (str):
-            date_time (datetime):
+            user_id (str): Identifier of the user.
+            date_time (datetime): Date and time of the audit entry.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -228,7 +228,7 @@ class AuditApiResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            user_name (str, none_type): [optional]  # noqa: E501
+            user_name (str, none_type): Name of the user. Absent when the user is not found.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

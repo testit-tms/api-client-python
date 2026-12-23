@@ -177,7 +177,7 @@ class WorkItemShortApiResult(ModelNormal):
             priority (WorkItemPriorityModel):
             source_type (WorkItemSourceTypeModel):
             is_deleted (bool): Flag determining whether Work Item is deleted
-            iterations ([IterationApiResult]): Set of iterations related to Work Item
+            iterations ([IterationApiResult]): Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
             links ([LinkShortApiResult]): Set of links related to Work Item
 
         Keyword Args:
@@ -307,7 +307,7 @@ class WorkItemShortApiResult(ModelNormal):
             priority (WorkItemPriorityModel):
             source_type (WorkItemSourceTypeModel):
             is_deleted (bool): Flag determining whether Work Item is deleted
-            iterations ([IterationApiResult]): Set of iterations related to Work Item
+            iterations ([IterationApiResult]): Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
             links ([LinkShortApiResult]): Set of links related to Work Item
 
         Keyword Args:

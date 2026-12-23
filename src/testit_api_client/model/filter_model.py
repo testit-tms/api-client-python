@@ -83,13 +83,13 @@ class FilterModel(ModelNormal):
             'created_date': (datetime,),  # noqa: E501
             'created_by_id': (str,),  # noqa: E501
             'project_id': (str,),  # noqa: E501
+            'fields_to_show': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'id': (str,),  # noqa: E501
             'is_deleted': (bool,),  # noqa: E501
             'modified_date': (datetime, none_type,),  # noqa: E501
             'modified_by_id': (str, none_type,),  # noqa: E501
             'data': (WorkItemSearchQueryModel,),  # noqa: E501
-            'fields_to_show': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -101,13 +101,13 @@ class FilterModel(ModelNormal):
         'created_date': 'createdDate',  # noqa: E501
         'created_by_id': 'createdById',  # noqa: E501
         'project_id': 'projectId',  # noqa: E501
+        'fields_to_show': 'fieldsToShow',  # noqa: E501
         'name': 'name',  # noqa: E501
         'id': 'id',  # noqa: E501
         'is_deleted': 'isDeleted',  # noqa: E501
         'modified_date': 'modifiedDate',  # noqa: E501
         'modified_by_id': 'modifiedById',  # noqa: E501
         'data': 'data',  # noqa: E501
-        'fields_to_show': 'fieldsToShow',  # noqa: E501
     }
 
     read_only_vars = {
@@ -117,13 +117,14 @@ class FilterModel(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, created_date, created_by_id, project_id, name, id, is_deleted, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, created_date, created_by_id, project_id, fields_to_show, name, id, is_deleted, *args, **kwargs):  # noqa: E501
         """FilterModel - a model defined in OpenAPI
 
         Args:
             created_date (datetime):
             created_by_id (str):
             project_id (str):
+            fields_to_show (bool, date, datetime, dict, float, int, list, str, none_type):
             name (str):
             id (str): Unique ID of the entity
             is_deleted (bool): Indicates if the entity is deleted
@@ -162,7 +163,6 @@ class FilterModel(ModelNormal):
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
             data (WorkItemSearchQueryModel): [optional]  # noqa: E501
-            fields_to_show (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -197,6 +197,7 @@ class FilterModel(ModelNormal):
         self.created_date = created_date
         self.created_by_id = created_by_id
         self.project_id = project_id
+        self.fields_to_show = fields_to_show
         self.name = name
         self.id = id
         self.is_deleted = is_deleted
@@ -220,13 +221,14 @@ class FilterModel(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, created_date, created_by_id, project_id, name, id, is_deleted, *args, **kwargs):  # noqa: E501
+    def __init__(self, created_date, created_by_id, project_id, fields_to_show, name, id, is_deleted, *args, **kwargs):  # noqa: E501
         """FilterModel - a model defined in OpenAPI
 
         Args:
             created_date (datetime):
             created_by_id (str):
             project_id (str):
+            fields_to_show (bool, date, datetime, dict, float, int, list, str, none_type):
             name (str):
             id (str): Unique ID of the entity
             is_deleted (bool): Indicates if the entity is deleted
@@ -265,7 +267,6 @@ class FilterModel(ModelNormal):
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
             data (WorkItemSearchQueryModel): [optional]  # noqa: E501
-            fields_to_show (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -298,6 +299,7 @@ class FilterModel(ModelNormal):
         self.created_date = created_date
         self.created_by_id = created_by_id
         self.project_id = project_id
+        self.fields_to_show = fields_to_show
         self.name = name
         self.id = id
         self.is_deleted = is_deleted

@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **parent_id** | [**WorkItemChangedFieldsViewModelParentId**](WorkItemChangedFieldsViewModelParentId.md) |  | 
 **name** | [**StringChangedFieldWithDiffsViewModel**](StringChangedFieldWithDiffsViewModel.md) |  | [optional] 
 **description** | [**StringChangedFieldWithDiffsViewModel**](StringChangedFieldWithDiffsViewModel.md) |  | [optional] 
+**related_work_items** | [**RelatedWorkItemChangeViewModelArrayChangedFieldViewModel**](RelatedWorkItemChangeViewModelArrayChangedFieldViewModel.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

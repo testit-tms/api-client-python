@@ -87,9 +87,9 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
         """
         lazy_import()
         return {
-            'count': (int,),  # noqa: E501
             'field_value': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'display_field_value': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'count': (int,),  # noqa: E501
         }
 
     @cached_property
@@ -98,9 +98,9 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
 
 
     attribute_map = {
-        'count': 'count',  # noqa: E501
         'field_value': 'fieldValue',  # noqa: E501
         'display_field_value': 'displayFieldValue',  # noqa: E501
+        'count': 'count',  # noqa: E501
     }
 
     read_only_vars = {
@@ -112,6 +112,8 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
         """FailureCategoryGroupItemApiResultGroup - a model defined in OpenAPI
 
         Keyword Args:
+            field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group field value
+            display_field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group display field value
             count (int): Group entries count
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
@@ -143,8 +145,6 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group field value. [optional]  # noqa: E501
-            display_field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group display field value. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -218,6 +218,8 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
         """FailureCategoryGroupItemApiResultGroup - a model defined in OpenAPI
 
         Keyword Args:
+            field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group field value
+            display_field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group display field value
             count (int): Group entries count
             _check_type (bool): if True, values for parameters in openapi_types
                                 will be type checked and a TypeError will be
@@ -249,8 +251,6 @@ class FailureCategoryGroupItemApiResultGroup(ModelComposed):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group field value. [optional]  # noqa: E501
-            display_field_value (bool, date, datetime, dict, float, int, list, str, none_type): Group display field value. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

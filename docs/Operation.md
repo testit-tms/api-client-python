@@ -4,7 +4,7 @@
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**value** | **bool, date, datetime, dict, float, int, list, str, none_type** |  | [optional] 
+**value** | **bool, date, datetime, dict, float, int, list, str, none_type** |  | 
 **path** | **str, none_type** |  | [optional] 
 **op** | **str, none_type** |  | [optional] 
 **_from** | **str, none_type** |  | [optional] 

@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**add_test_points_with_sections**](TestPlansApi.md#add_test_points_with_sections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections
-[**add_work_items_with_sections**](TestPlansApi.md#add_work_items_with_sections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites
 [**api_v2_test_plans_id_analytics_get**](TestPlansApi.md#api_v2_test_plans_id_analytics_get) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan
 [**api_v2_test_plans_id_autobalance_post**](TestPlansApi.md#api_v2_test_plans_id_autobalance_post) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users
 [**api_v2_test_plans_id_configurations_get**](TestPlansApi.md#api_v2_test_plans_id_configurations_get) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations
@@ -15,7 +13,6 @@ Method | HTTP request | Description
 [**api_v2_test_plans_id_links_get**](TestPlansApi.md#api_v2_test_plans_id_links_get) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan
 [**api_v2_test_plans_id_patch**](TestPlansApi.md#api_v2_test_plans_id_patch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan
 [**api_v2_test_plans_id_summaries_get**](TestPlansApi.md#api_v2_test_plans_id_summaries_get) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan
-[**api_v2_test_plans_id_test_points_last_results_get**](TestPlansApi.md#api_v2_test_plans_id_test_points_last_results_get) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan
 [**api_v2_test_plans_id_test_points_reset_post**](TestPlansApi.md#api_v2_test_plans_id_test_points_reset_post) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan
 [**api_v2_test_plans_id_test_points_tester_delete**](TestPlansApi.md#api_v2_test_plans_id_test_points_tester_delete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points
 [**api_v2_test_plans_id_test_points_tester_user_id_post**](TestPlansApi.md#api_v2_test_plans_id_test_points_tester_user_id_post) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points
@@ -36,209 +33,6 @@ Method | HTTP request | Description
 [**start**](TestPlansApi.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan
 [**update_test_plan**](TestPlansApi.md#update_test_plan) | **PUT** /api/v2/testPlans | Update TestPlan
 
-
-# **add_test_points_with_sections**
-> add_test_points_with_sections(id)
-
-Add test-points to TestPlan with sections
-
-### Example
-
-* Api Key Authentication (PrivateToken):
-* Api Key Authentication (Identity.Application):
-
-```python
-import time
-import testit_api_client
-from testit_api_client.api import test_plans_api
-from testit_api_client.model.problem_details import ProblemDetails
-from testit_api_client.model.validation_problem_details import ValidationProblemDetails
-from testit_api_client.model.api_v2_projects_project_id_work_items_search_id_post_request import ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest
-from pprint import pprint
-# Defining the host is optional and defaults to http://localhost
-# See configuration.py for a list of all supported configuration parameters.
-configuration = testit_api_client.Configuration(
-    host = "http://localhost"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: PrivateToken
-configuration.api_key['PrivateToken'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['PrivateToken'] = 'Bearer'
-
-# Configure API key authorization: Identity.Application
-configuration.api_key['Identity.Application'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Identity.Application'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with testit_api_client.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = test_plans_api.TestPlansApi(api_client)
-    id = "3fa85f64-5717-4562-b3fc-2c963f66afa6" # str | Test plan internal (guid format) or global (int format) identifier
-    api_v2_projects_project_id_work_items_search_id_post_request = ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest(None) # ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest | Filter object to retrieve work items for test-suite's project (optional)
-
-    # example passing only required values which don't have defaults set
-    try:
-        # Add test-points to TestPlan with sections
-        api_instance.add_test_points_with_sections(id)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->add_test_points_with_sections: %s\n" % e)
-
-    # example passing only required values which don't have defaults set
-    # and optional values
-    try:
-        # Add test-points to TestPlan with sections
-        api_instance.add_test_points_with_sections(id, api_v2_projects_project_id_work_items_search_id_post_request=api_v2_projects_project_id_work_items_search_id_post_request)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->add_test_points_with_sections: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **str**| Test plan internal (guid format) or global (int format) identifier |
- **api_v2_projects_project_id_work_items_search_id_post_request** | [**ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest**](ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest.md)| Filter object to retrieve work items for test-suite&#39;s project | [optional]
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful operation |  -  |
-**400** | Bad Request |  -  |
-**401** | Unauthorized |  -  |
-**403** | Update permission for test plan is required |  -  |
-**404** | Test suite with provided ID was not found |  -  |
-**409** | Conflict |  -  |
-**422** | Shared steps cannot be added to test suite |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **add_work_items_with_sections**
-> add_work_items_with_sections(id)
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
- Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-
-### Example
-
-* Api Key Authentication (PrivateToken):
-* Api Key Authentication (Identity.Application):
-
-```python
-import time
-import testit_api_client
-from testit_api_client.api import test_plans_api
-from testit_api_client.model.problem_details import ProblemDetails
-from testit_api_client.model.validation_problem_details import ValidationProblemDetails
-from pprint import pprint
-# Defining the host is optional and defaults to http://localhost
-# See configuration.py for a list of all supported configuration parameters.
-configuration = testit_api_client.Configuration(
-    host = "http://localhost"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: PrivateToken
-configuration.api_key['PrivateToken'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['PrivateToken'] = 'Bearer'
-
-# Configure API key authorization: Identity.Application
-configuration.api_key['Identity.Application'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Identity.Application'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with testit_api_client.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = test_plans_api.TestPlansApi(api_client)
-    id = "3fa85f64-5717-4562-b3fc-2c963f66afa6" # str | Test plan internal (guid format) or global (int format) identifier
-    request_body = [
-        "request_body_example",
-    ] # [str] |  (optional)
-
-    # example passing only required values which don't have defaults set
-    try:
-        # Add WorkItems to TestPlan with Sections as TestSuites
-        api_instance.add_work_items_with_sections(id)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->add_work_items_with_sections: %s\n" % e)
-
-    # example passing only required values which don't have defaults set
-    # and optional values
-    try:
-        # Add WorkItems to TestPlan with Sections as TestSuites
-        api_instance.add_work_items_with_sections(id, request_body=request_body)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->add_work_items_with_sections: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **str**| Test plan internal (guid format) or global (int format) identifier |
- **request_body** | **[str]**|  | [optional]
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**204** | Successful operation |  -  |
-**400** |  TestPlan is locked  Some of configurations do not exist in the project, or they are not active |  -  |
-**401** | Unauthorized |  -  |
-**403** | Update permission for TestPlan required |  -  |
-**404** |  Can&#39;t find a TestPlan with id  Some of workItems do not exist |  -  |
-**409** | Conflict |  -  |
-**422** | Can&#39;t put a SharedSteps in the TestSuite |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **api_v2_test_plans_id_analytics_get**
 > TestPointAnalyticResult api_v2_test_plans_id_analytics_get(id)
@@ -1163,120 +957,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **api_v2_test_plans_id_test_points_last_results_get**
-> [TestPointWithLastResultResponseModel] api_v2_test_plans_id_test_points_last_results_get(id)
-
-Get TestPoints with last result from TestPlan
-
- Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-
-### Example
-
-* Api Key Authentication (PrivateToken):
-* Api Key Authentication (Identity.Application):
-
-```python
-import time
-import testit_api_client
-from testit_api_client.api import test_plans_api
-from testit_api_client.model.problem_details import ProblemDetails
-from testit_api_client.model.test_point_with_last_result_response_model import TestPointWithLastResultResponseModel
-from testit_api_client.model.validation_problem_details import ValidationProblemDetails
-from pprint import pprint
-# Defining the host is optional and defaults to http://localhost
-# See configuration.py for a list of all supported configuration parameters.
-configuration = testit_api_client.Configuration(
-    host = "http://localhost"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: PrivateToken
-configuration.api_key['PrivateToken'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['PrivateToken'] = 'Bearer'
-
-# Configure API key authorization: Identity.Application
-configuration.api_key['Identity.Application'] = 'YOUR_API_KEY'
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Identity.Application'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-with testit_api_client.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = test_plans_api.TestPlansApi(api_client)
-    id = "3fa85f64-5717-4562-b3fc-2c963f66afa6" # str | Test plan internal (guid format) or global (int format) identifier
-    tester_id = "testerId_example" # str |  (optional)
-    skip = 1 # int | Amount of items to be skipped (offset) (optional)
-    take = 1 # int | Amount of items to be taken (limit) (optional)
-    order_by = "OrderBy_example" # str | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)
-    search_field = "SearchField_example" # str | Property name for searching (optional)
-    search_value = "SearchValue_example" # str | Value for searching (optional)
-
-    # example passing only required values which don't have defaults set
-    try:
-        # Get TestPoints with last result from TestPlan
-        api_response = api_instance.api_v2_test_plans_id_test_points_last_results_get(id)
-        pprint(api_response)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->api_v2_test_plans_id_test_points_last_results_get: %s\n" % e)
-
-    # example passing only required values which don't have defaults set
-    # and optional values
-    try:
-        # Get TestPoints with last result from TestPlan
-        api_response = api_instance.api_v2_test_plans_id_test_points_last_results_get(id, tester_id=tester_id, skip=skip, take=take, order_by=order_by, search_field=search_field, search_value=search_value)
-        pprint(api_response)
-    except testit_api_client.ApiException as e:
-        print("Exception when calling TestPlansApi->api_v2_test_plans_id_test_points_last_results_get: %s\n" % e)
-```
-
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **str**| Test plan internal (guid format) or global (int format) identifier |
- **tester_id** | **str**|  | [optional]
- **skip** | **int**| Amount of items to be skipped (offset) | [optional]
- **take** | **int**| Amount of items to be taken (limit) | [optional]
- **order_by** | **str**| SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional]
- **search_field** | **str**| Property name for searching | [optional]
- **search_value** | **str**| Value for searching | [optional]
-
-### Return type
-
-[**[TestPointWithLastResultResponseModel]**](TestPointWithLastResultResponseModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Successful operation |  * Pagination-Skip - Skipped amount of items <br>  * Pagination-Take - Taken items <br>  * Pagination-Pages - Expected number of pages <br>  * Pagination-Total-Items - Total count of items <br>  |
-**400** | Bad Request |  -  |
-**401** | Unauthorized |  -  |
-**403** | Read permission for test plan required |  -  |
-**404** | TestPlan not found |  -  |
-**409** | Conflict |  -  |
-**422** | Unprocessable Entity |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **api_v2_test_plans_id_test_points_reset_post**
 > api_v2_test_plans_id_test_points_reset_post(id)
 
@@ -2104,7 +1784,7 @@ Name | Type | Description  | Notes
 
 Clone TestPlan
 
- Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+ Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
 
 ### Example
 
@@ -2117,6 +1797,7 @@ import testit_api_client
 from testit_api_client.api import test_plans_api
 from testit_api_client.model.problem_details import ProblemDetails
 from testit_api_client.model.test_plan_model import TestPlanModel
+from testit_api_client.model.clone_request import CloneRequest
 from testit_api_client.model.validation_problem_details import ValidationProblemDetails
 from pprint import pprint
 # Defining the host is optional and defaults to http://localhost
@@ -2147,11 +1828,21 @@ with testit_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = test_plans_api.TestPlansApi(api_client)
     id = "3fa85f64-5717-4562-b3fc-2c963f66afa6" # str | Test plan internal (guid format) or global (int format) identifier
+    clone_request = CloneRequest(None) # CloneRequest | Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)
 
     # example passing only required values which don't have defaults set
     try:
         # Clone TestPlan
         api_response = api_instance.clone(id)
+        pprint(api_response)
+    except testit_api_client.ApiException as e:
+        print("Exception when calling TestPlansApi->clone: %s\n" % e)
+
+    # example passing only required values which don't have defaults set
+    # and optional values
+    try:
+        # Clone TestPlan
+        api_response = api_instance.clone(id, clone_request=clone_request)
         pprint(api_response)
     except testit_api_client.ApiException as e:
         print("Exception when calling TestPlansApi->clone: %s\n" % e)
@@ -2163,6 +1854,7 @@ with testit_api_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**| Test plan internal (guid format) or global (int format) identifier |
+ **clone_request** | [**CloneRequest**](CloneRequest.md)| Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional]
 
 ### Return type
 
@@ -2174,7 +1866,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 

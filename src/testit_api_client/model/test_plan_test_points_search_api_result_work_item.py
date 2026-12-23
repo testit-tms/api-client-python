@@ -34,12 +34,14 @@ def lazy_import():
     from testit_api_client.model.test_plan_test_points_search_api_result_created import TestPlanTestPointsSearchApiResultCreated
     from testit_api_client.model.test_plan_test_points_work_item_search_api_result import TestPlanTestPointsWorkItemSearchApiResult
     from testit_api_client.model.test_plan_test_points_work_item_search_api_result_section import TestPlanTestPointsWorkItemSearchApiResultSection
+    from testit_api_client.model.work_item_entity_type_api_model import WorkItemEntityTypeApiModel
     from testit_api_client.model.work_item_priority import WorkItemPriority
     from testit_api_client.model.work_item_state import WorkItemState
     globals()['AuditApiResult'] = AuditApiResult
     globals()['TestPlanTestPointsSearchApiResultCreated'] = TestPlanTestPointsSearchApiResultCreated
     globals()['TestPlanTestPointsWorkItemSearchApiResult'] = TestPlanTestPointsWorkItemSearchApiResult
     globals()['TestPlanTestPointsWorkItemSearchApiResultSection'] = TestPlanTestPointsWorkItemSearchApiResultSection
+    globals()['WorkItemEntityTypeApiModel'] = WorkItemEntityTypeApiModel
     globals()['WorkItemPriority'] = WorkItemPriority
     globals()['WorkItemState'] = WorkItemState
 
@@ -106,6 +108,7 @@ class TestPlanTestPointsSearchApiResultWorkItem(ModelComposed):
             'tags': ([str],),  # noqa: E501
             'attributes': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'is_automated': (bool,),  # noqa: E501
+            'type': (WorkItemEntityTypeApiModel,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'priority': (WorkItemPriority,),  # noqa: E501
             'section': (TestPlanTestPointsWorkItemSearchApiResultSection,),  # noqa: E501
@@ -131,6 +134,7 @@ class TestPlanTestPointsSearchApiResultWorkItem(ModelComposed):
         'tags': 'tags',  # noqa: E501
         'attributes': 'attributes',  # noqa: E501
         'is_automated': 'isAutomated',  # noqa: E501
+        'type': 'type',  # noqa: E501
         'name': 'name',  # noqa: E501
         'priority': 'priority',  # noqa: E501
         'section': 'section',  # noqa: E501
@@ -159,6 +163,7 @@ class TestPlanTestPointsSearchApiResultWorkItem(ModelComposed):
             tags ([str]):
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_automated (bool):
+            type (WorkItemEntityTypeApiModel):
             name (str):
             priority (WorkItemPriority):
             section (TestPlanTestPointsWorkItemSearchApiResultSection):
@@ -279,6 +284,7 @@ class TestPlanTestPointsSearchApiResultWorkItem(ModelComposed):
             tags ([str]):
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_automated (bool):
+            type (WorkItemEntityTypeApiModel):
             name (str):
             priority (WorkItemPriority):
             section (TestPlanTestPointsWorkItemSearchApiResultSection):

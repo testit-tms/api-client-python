@@ -21,10 +21,10 @@ from testit_api_client.model_utils import (  # noqa: F401
     none_type,
     validate_and_convert_types
 )
-from testit_api_client.model.api_v2_projects_project_id_work_items_search_id_post_request import ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest
 from testit_api_client.model.api_v2_test_plans_id_export_test_points_xlsx_post_request import ApiV2TestPlansIdExportTestPointsXlsxPostRequest
 from testit_api_client.model.api_v2_test_plans_id_test_points_tester_user_id_post_request import ApiV2TestPlansIdTestPointsTesterUserIdPostRequest
 from testit_api_client.model.api_v2_test_plans_id_test_runs_search_post_request import ApiV2TestPlansIdTestRunsSearchPostRequest
+from testit_api_client.model.clone_request import CloneRequest
 from testit_api_client.model.configuration_model import ConfigurationModel
 from testit_api_client.model.create_test_plan_request import CreateTestPlanRequest
 from testit_api_client.model.operation import Operation
@@ -36,7 +36,6 @@ from testit_api_client.model.test_plan_short_model import TestPlanShortModel
 from testit_api_client.model.test_plan_summary_model import TestPlanSummaryModel
 from testit_api_client.model.test_plan_with_test_suite_tree_model import TestPlanWithTestSuiteTreeModel
 from testit_api_client.model.test_point_analytic_result import TestPointAnalyticResult
-from testit_api_client.model.test_point_with_last_result_response_model import TestPointWithLastResultResponseModel
 from testit_api_client.model.test_run_api_result import TestRunApiResult
 from testit_api_client.model.test_suite_hierarchy_api_result import TestSuiteHierarchyApiResult
 from testit_api_client.model.update_test_plan_request import UpdateTestPlanRequest
@@ -54,126 +53,6 @@ class TestPlansApi(object):
         if api_client is None:
             api_client = ApiClient()
         self.api_client = api_client
-        self.add_test_points_with_sections_endpoint = _Endpoint(
-            settings={
-                'response_type': None,
-                'auth': [
-                    'PrivateToken',
-                    'Identity.Application'
-                ],
-                'endpoint_path': '/api/v2/testPlans/{id}/test-points/withSections',
-                'operation_id': 'add_test_points_with_sections',
-                'http_method': 'POST',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'id',
-                    'api_v2_projects_project_id_work_items_search_id_post_request',
-                ],
-                'required': [
-                    'id',
-                ],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                    'id':
-                        (str,),
-                    'api_v2_projects_project_id_work_items_search_id_post_request':
-                        (ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest,),
-                },
-                'attribute_map': {
-                    'id': 'id',
-                },
-                'location_map': {
-                    'id': 'path',
-                    'api_v2_projects_project_id_work_items_search_id_post_request': 'body',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [
-                    'application/json'
-                ]
-            },
-            api_client=api_client
-        )
-        self.add_work_items_with_sections_endpoint = _Endpoint(
-            settings={
-                'response_type': None,
-                'auth': [
-                    'PrivateToken',
-                    'Identity.Application'
-                ],
-                'endpoint_path': '/api/v2/testPlans/{id}/workItems/withSections',
-                'operation_id': 'add_work_items_with_sections',
-                'http_method': 'POST',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'id',
-                    'request_body',
-                ],
-                'required': [
-                    'id',
-                ],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                    'request_body',
-                ]
-            },
-            root_map={
-                'validations': {
-                    ('request_body',): {
-
-                    },
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                    'id':
-                        (str,),
-                    'request_body':
-                        ([str],),
-                },
-                'attribute_map': {
-                    'id': 'id',
-                },
-                'location_map': {
-                    'id': 'path',
-                    'request_body': 'body',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [
-                    'application/json'
-                ]
-            },
-            api_client=api_client
-        )
         self.api_v2_test_plans_id_analytics_get_endpoint = _Endpoint(
             settings={
                 'response_type': (TestPointAnalyticResult,),
@@ -729,88 +608,6 @@ class TestPlansApi(object):
             },
             api_client=api_client
         )
-        self.api_v2_test_plans_id_test_points_last_results_get_endpoint = _Endpoint(
-            settings={
-                'response_type': ([TestPointWithLastResultResponseModel],),
-                'auth': [
-                    'PrivateToken',
-                    'Identity.Application'
-                ],
-                'endpoint_path': '/api/v2/testPlans/{id}/testPoints/lastResults',
-                'operation_id': 'api_v2_test_plans_id_test_points_last_results_get',
-                'http_method': 'GET',
-                'servers': None,
-            },
-            params_map={
-                'all': [
-                    'id',
-                    'tester_id',
-                    'skip',
-                    'take',
-                    'order_by',
-                    'search_field',
-                    'search_value',
-                ],
-                'required': [
-                    'id',
-                ],
-                'nullable': [
-                ],
-                'enum': [
-                ],
-                'validation': [
-                ]
-            },
-            root_map={
-                'validations': {
-                },
-                'allowed_values': {
-                },
-                'openapi_types': {
-                    'id':
-                        (str,),
-                    'tester_id':
-                        (str,),
-                    'skip':
-                        (int,),
-                    'take':
-                        (int,),
-                    'order_by':
-                        (str,),
-                    'search_field':
-                        (str,),
-                    'search_value':
-                        (str,),
-                },
-                'attribute_map': {
-                    'id': 'id',
-                    'tester_id': 'testerId',
-                    'skip': 'Skip',
-                    'take': 'Take',
-                    'order_by': 'OrderBy',
-                    'search_field': 'SearchField',
-                    'search_value': 'SearchValue',
-                },
-                'location_map': {
-                    'id': 'path',
-                    'tester_id': 'query',
-                    'skip': 'query',
-                    'take': 'query',
-                    'order_by': 'query',
-                    'search_field': 'query',
-                    'search_value': 'query',
-                },
-                'collection_format_map': {
-                }
-            },
-            headers_map={
-                'accept': [
-                    'application/json'
-                ],
-                'content_type': [],
-            },
-            api_client=api_client
-        )
         self.api_v2_test_plans_id_test_points_reset_post_endpoint = _Endpoint(
             settings={
                 'response_type': None,
@@ -1354,6 +1151,7 @@ class TestPlansApi(object):
             params_map={
                 'all': [
                     'id',
+                    'clone_request',
                 ],
                 'required': [
                     'id',
@@ -1373,12 +1171,15 @@ class TestPlansApi(object):
                 'openapi_types': {
                     'id':
                         (str,),
+                    'clone_request':
+                        (CloneRequest,),
                 },
                 'attribute_map': {
                     'id': 'id',
                 },
                 'location_map': {
                     'id': 'path',
+                    'clone_request': 'body',
                 },
                 'collection_format_map': {
                 }
@@ -1387,7 +1188,9 @@ class TestPlansApi(object):
                 'accept': [
                     'application/json'
                 ],
-                'content_type': [],
+                'content_type': [
+                    'application/json'
+                ]
             },
             api_client=api_client
         )
@@ -1909,173 +1712,6 @@ class TestPlansApi(object):
             },
             api_client=api_client
         )
-
-    def add_test_points_with_sections(
-        self,
-        id,
-        **kwargs
-    ):
-        """Add test-points to TestPlan with sections  # noqa: E501
-
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.add_test_points_with_sections(id, async_req=True)
-        >>> result = thread.get()
-
-        Args:
-            id (str): Test plan internal (guid format) or global (int format) identifier
-
-        Keyword Args:
-            api_v2_projects_project_id_work_items_search_id_post_request (ApiV2ProjectsProjectIdWorkItemsSearchIdPostRequest): Filter object to retrieve work items for test-suite's project. [optional]
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            _request_auths (list): set to override the auth_settings for an a single
-                request; this effectively ignores the authentication
-                in the spec for a single request.
-                Default is None
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            None
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
-        kwargs['id'] = \
-            id
-        return self.add_test_points_with_sections_endpoint.call_with_http_info(**kwargs)
-
-    def add_work_items_with_sections(
-        self,
-        id,
-        **kwargs
-    ):
-        """Add WorkItems to TestPlan with Sections as TestSuites  # noqa: E501
-
-         Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.add_work_items_with_sections(id, async_req=True)
-        >>> result = thread.get()
-
-        Args:
-            id (str): Test plan internal (guid format) or global (int format) identifier
-
-        Keyword Args:
-            request_body ([str]): [optional]
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            _request_auths (list): set to override the auth_settings for an a single
-                request; this effectively ignores the authentication
-                in the spec for a single request.
-                Default is None
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            None
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
-        kwargs['id'] = \
-            id
-        return self.add_work_items_with_sections_endpoint.call_with_http_info(**kwargs)
 
     def api_v2_test_plans_id_analytics_get(
         self,
@@ -2839,95 +2475,6 @@ class TestPlansApi(object):
             id
         return self.api_v2_test_plans_id_summaries_get_endpoint.call_with_http_info(**kwargs)
 
-    def api_v2_test_plans_id_test_points_last_results_get(
-        self,
-        id,
-        **kwargs
-    ):
-        """Get TestPoints with last result from TestPlan  # noqa: E501
-
-         Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan  # noqa: E501
-        This method makes a synchronous HTTP request by default. To make an
-        asynchronous HTTP request, please pass async_req=True
-
-        >>> thread = api.api_v2_test_plans_id_test_points_last_results_get(id, async_req=True)
-        >>> result = thread.get()
-
-        Args:
-            id (str): Test plan internal (guid format) or global (int format) identifier
-
-        Keyword Args:
-            tester_id (str): [optional]
-            skip (int): Amount of items to be skipped (offset). [optional]
-            take (int): Amount of items to be taken (limit). [optional]
-            order_by (str): SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC). [optional]
-            search_field (str): Property name for searching. [optional]
-            search_value (str): Value for searching. [optional]
-            _return_http_data_only (bool): response data without head status
-                code and headers. Default is True.
-            _preload_content (bool): if False, the urllib3.HTTPResponse object
-                will be returned without reading/decoding response data.
-                Default is True.
-            _request_timeout (int/float/tuple): timeout setting for this request. If
-                one number provided, it will be total request timeout. It can also
-                be a pair (tuple) of (connection, read) timeouts.
-                Default is None.
-            _check_input_type (bool): specifies if type checking
-                should be done one the data sent to the server.
-                Default is True.
-            _check_return_type (bool): specifies if type checking
-                should be done one the data received from the server.
-                Default is True.
-            _spec_property_naming (bool): True if the variable names in the input data
-                are serialized names, as specified in the OpenAPI document.
-                False if the variable names in the input data
-                are pythonic names, e.g. snake case (default)
-            _content_type (str/None): force body content-type.
-                Default is None and content-type will be predicted by allowed
-                content-types and body.
-            _host_index (int/None): specifies the index of the server
-                that we want to use.
-                Default is read from the configuration.
-            _request_auths (list): set to override the auth_settings for an a single
-                request; this effectively ignores the authentication
-                in the spec for a single request.
-                Default is None
-            async_req (bool): execute request asynchronously
-
-        Returns:
-            [TestPointWithLastResultResponseModel]
-                If the method is called asynchronously, returns the request
-                thread.
-        """
-        kwargs['async_req'] = kwargs.get(
-            'async_req', False
-        )
-        kwargs['_return_http_data_only'] = kwargs.get(
-            '_return_http_data_only', True
-        )
-        kwargs['_preload_content'] = kwargs.get(
-            '_preload_content', True
-        )
-        kwargs['_request_timeout'] = kwargs.get(
-            '_request_timeout', None
-        )
-        kwargs['_check_input_type'] = kwargs.get(
-            '_check_input_type', True
-        )
-        kwargs['_check_return_type'] = kwargs.get(
-            '_check_return_type', True
-        )
-        kwargs['_spec_property_naming'] = kwargs.get(
-            '_spec_property_naming', False
-        )
-        kwargs['_content_type'] = kwargs.get(
-            '_content_type')
-        kwargs['_host_index'] = kwargs.get('_host_index')
-        kwargs['_request_auths'] = kwargs.get('_request_auths', None)
-        kwargs['id'] = \
-            id
-        return self.api_v2_test_plans_id_test_points_last_results_get_endpoint.call_with_http_info(**kwargs)
-
     def api_v2_test_plans_id_test_points_reset_post(
         self,
         id,
@@ -3615,7 +3162,7 @@ class TestPlansApi(object):
     ):
         """Clone TestPlan  # noqa: E501
 
-         Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)  # noqa: E501
+         Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)  # noqa: E501
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
@@ -3626,6 +3173,7 @@ class TestPlansApi(object):
             id (str): Test plan internal (guid format) or global (int format) identifier
 
         Keyword Args:
+            clone_request (CloneRequest): Clone options. An empty body keeps the previous behavior — testers of the copy are reset. [optional]
             _return_http_data_only (bool): response data without head status
                 code and headers. Default is True.
             _preload_content (bool): if False, the urllib3.HTTPResponse object

@@ -108,6 +108,8 @@ class UpdateTestPlanApiModel(ModelNormal):
             'has_automatic_duration_timer': (bool, none_type,),  # noqa: E501
             'attributes': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type,),  # noqa: E501
             'tags': ([TagApiModel], none_type,),  # noqa: E501
+            'url': (str, none_type,),  # noqa: E501
+            'bind_defects_to_external_issue_enabled': (bool, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -128,6 +130,8 @@ class UpdateTestPlanApiModel(ModelNormal):
         'has_automatic_duration_timer': 'hasAutomaticDurationTimer',  # noqa: E501
         'attributes': 'attributes',  # noqa: E501
         'tags': 'tags',  # noqa: E501
+        'url': 'url',  # noqa: E501
+        'bind_defects_to_external_issue_enabled': 'bindDefectsToExternalIssueEnabled',  # noqa: E501
     }
 
     read_only_vars = {
@@ -185,6 +189,8 @@ class UpdateTestPlanApiModel(ModelNormal):
             has_automatic_duration_timer (bool, none_type): Boolean flag defines if test plan has automatic duration timer. [optional]  # noqa: E501
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): Key value pair of test plan custom attributes. [optional]  # noqa: E501
             tags ([TagApiModel], none_type): Test plan tag names collection. [optional]  # noqa: E501
+            url (str, none_type): Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.. [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -287,6 +293,8 @@ class UpdateTestPlanApiModel(ModelNormal):
             has_automatic_duration_timer (bool, none_type): Boolean flag defines if test plan has automatic duration timer. [optional]  # noqa: E501
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type): Key value pair of test plan custom attributes. [optional]  # noqa: E501
             tags ([TagApiModel], none_type): Test plan tag names collection. [optional]  # noqa: E501
+            url (str, none_type): Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.. [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -70,6 +70,10 @@ class TestPlanWithAnalyticModel(ModelNormal):
             'max_length': 450,
             'min_length': 0,
         },
+        ('url',): {
+            'max_length': 2000,
+            'min_length': 0,
+        },
         ('description',): {
             'max_length': 100000,
             'min_length': 0,
@@ -117,6 +121,8 @@ class TestPlanWithAnalyticModel(ModelNormal):
             'locked_date': (datetime, none_type,),  # noqa: E501
             'locked_by_id': (str, none_type,),  # noqa: E501
             'tags': ([TagModel], none_type,),  # noqa: E501
+            'url': (str, none_type,),  # noqa: E501
+            'bind_defects_to_external_issue_enabled': (bool, none_type,),  # noqa: E501
             'start_date': (datetime, none_type,),  # noqa: E501
             'end_date': (datetime, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
@@ -148,6 +154,8 @@ class TestPlanWithAnalyticModel(ModelNormal):
         'locked_date': 'lockedDate',  # noqa: E501
         'locked_by_id': 'lockedById',  # noqa: E501
         'tags': 'tags',  # noqa: E501
+        'url': 'url',  # noqa: E501
+        'bind_defects_to_external_issue_enabled': 'bindDefectsToExternalIssueEnabled',  # noqa: E501
         'start_date': 'startDate',  # noqa: E501
         'end_date': 'endDate',  # noqa: E501
         'description': 'description',  # noqa: E501
@@ -216,6 +224,8 @@ class TestPlanWithAnalyticModel(ModelNormal):
             locked_date (datetime, none_type): [optional]  # noqa: E501
             locked_by_id (str, none_type): [optional]  # noqa: E501
             tags ([TagModel], none_type): [optional]  # noqa: E501
+            url (str, none_type): [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Null does not change the setting, false disables the linking. [optional]  # noqa: E501
             start_date (datetime, none_type): Used for analytics. [optional]  # noqa: E501
             end_date (datetime, none_type): Used for analytics. [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
@@ -335,6 +345,8 @@ class TestPlanWithAnalyticModel(ModelNormal):
             locked_date (datetime, none_type): [optional]  # noqa: E501
             locked_by_id (str, none_type): [optional]  # noqa: E501
             tags ([TagModel], none_type): [optional]  # noqa: E501
+            url (str, none_type): [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Null does not change the setting, false disables the linking. [optional]  # noqa: E501
             start_date (datetime, none_type): Used for analytics. [optional]  # noqa: E501
             end_date (datetime, none_type): Used for analytics. [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501

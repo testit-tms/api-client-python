@@ -35,6 +35,7 @@ def lazy_import():
     from testit_api_client.model.external_issue_model import ExternalIssueModel
     from testit_api_client.model.iteration_model import IterationModel
     from testit_api_client.model.link_model import LinkModel
+    from testit_api_client.model.related_test_case_result import RelatedTestCaseResult
     from testit_api_client.model.step_model import StepModel
     from testit_api_client.model.tag_model import TagModel
     from testit_api_client.model.work_item_parameter_key_model import WorkItemParameterKeyModel
@@ -47,6 +48,7 @@ def lazy_import():
     globals()['ExternalIssueModel'] = ExternalIssueModel
     globals()['IterationModel'] = IterationModel
     globals()['LinkModel'] = LinkModel
+    globals()['RelatedTestCaseResult'] = RelatedTestCaseResult
     globals()['StepModel'] = StepModel
     globals()['TagModel'] = TagModel
     globals()['WorkItemParameterKeyModel'] = WorkItemParameterKeyModel
@@ -135,12 +137,16 @@ class WorkItemModel(ModelNormal):
             'links': ([LinkModel],),  # noqa: E501
             'name': (str,),  # noqa: E501
             'auto_tests': ([AutoTestModel], none_type,),  # noqa: E501
+            'related_work_items': ([RelatedTestCaseResult], none_type,),  # noqa: E501
             'attachments': ([AttachmentModel], none_type,),  # noqa: E501
             'section_precondition_steps': ([StepModel], none_type,),  # noqa: E501
             'section_postcondition_steps': ([StepModel], none_type,),  # noqa: E501
             'iterations': ([IterationModel], none_type,),  # noqa: E501
             'modified_date': (datetime, none_type,),  # noqa: E501
             'modified_by_id': (str, none_type,),  # noqa: E501
+            'external_id': (str, none_type,),  # noqa: E501
+            'namespace': (str, none_type,),  # noqa: E501
+            'must_be_approved': (bool, none_type,),  # noqa: E501
             'description': (str, none_type,),  # noqa: E501
         }
 
@@ -176,12 +182,16 @@ class WorkItemModel(ModelNormal):
         'links': 'links',  # noqa: E501
         'name': 'name',  # noqa: E501
         'auto_tests': 'autoTests',  # noqa: E501
+        'related_work_items': 'relatedWorkItems',  # noqa: E501
         'attachments': 'attachments',  # noqa: E501
         'section_precondition_steps': 'sectionPreconditionSteps',  # noqa: E501
         'section_postcondition_steps': 'sectionPostconditionSteps',  # noqa: E501
         'iterations': 'iterations',  # noqa: E501
         'modified_date': 'modifiedDate',  # noqa: E501
         'modified_by_id': 'modifiedById',  # noqa: E501
+        'external_id': 'externalId',  # noqa: E501
+        'namespace': 'namespace',  # noqa: E501
+        'must_be_approved': 'mustBeApproved',  # noqa: E501
         'description': 'description',  # noqa: E501
     }
 
@@ -254,12 +264,16 @@ class WorkItemModel(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             auto_tests ([AutoTestModel], none_type): [optional]  # noqa: E501
+            related_work_items ([RelatedTestCaseResult], none_type): [optional]  # noqa: E501
             attachments ([AttachmentModel], none_type): [optional]  # noqa: E501
             section_precondition_steps ([StepModel], none_type): [optional]  # noqa: E501
             section_postcondition_steps ([StepModel], none_type): [optional]  # noqa: E501
             iterations ([IterationModel], none_type): [optional]  # noqa: E501
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
+            namespace (str, none_type): [optional]  # noqa: E501
+            must_be_approved (bool, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
         """
 
@@ -399,12 +413,16 @@ class WorkItemModel(ModelNormal):
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
             auto_tests ([AutoTestModel], none_type): [optional]  # noqa: E501
+            related_work_items ([RelatedTestCaseResult], none_type): [optional]  # noqa: E501
             attachments ([AttachmentModel], none_type): [optional]  # noqa: E501
             section_precondition_steps ([StepModel], none_type): [optional]  # noqa: E501
             section_postcondition_steps ([StepModel], none_type): [optional]  # noqa: E501
             iterations ([IterationModel], none_type): [optional]  # noqa: E501
             modified_date (datetime, none_type): [optional]  # noqa: E501
             modified_by_id (str, none_type): [optional]  # noqa: E501
+            external_id (str, none_type): [optional]  # noqa: E501
+            namespace (str, none_type): [optional]  # noqa: E501
+            must_be_approved (bool, none_type): [optional]  # noqa: E501
             description (str, none_type): [optional]  # noqa: E501
         """
 

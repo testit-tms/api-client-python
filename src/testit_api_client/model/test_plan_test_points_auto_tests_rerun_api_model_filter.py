@@ -33,6 +33,7 @@ def lazy_import():
     from testit_api_client.model.test_plan_test_points_search_api_model import TestPlanTestPointsSearchApiModel
     from testit_api_client.model.test_plan_test_points_search_api_model_created_date import TestPlanTestPointsSearchApiModelCreatedDate
     from testit_api_client.model.test_plan_test_points_search_api_model_duration import TestPlanTestPointsSearchApiModelDuration
+    from testit_api_client.model.test_plan_test_points_search_api_model_inquiry_filter import TestPlanTestPointsSearchApiModelInquiryFilter
     from testit_api_client.model.test_plan_test_points_search_api_model_modified_date import TestPlanTestPointsSearchApiModelModifiedDate
     from testit_api_client.model.test_plan_test_points_search_api_model_work_item_created_date import TestPlanTestPointsSearchApiModelWorkItemCreatedDate
     from testit_api_client.model.test_plan_test_points_search_api_model_work_item_median_duration import TestPlanTestPointsSearchApiModelWorkItemMedianDuration
@@ -42,6 +43,7 @@ def lazy_import():
     globals()['TestPlanTestPointsSearchApiModel'] = TestPlanTestPointsSearchApiModel
     globals()['TestPlanTestPointsSearchApiModelCreatedDate'] = TestPlanTestPointsSearchApiModelCreatedDate
     globals()['TestPlanTestPointsSearchApiModelDuration'] = TestPlanTestPointsSearchApiModelDuration
+    globals()['TestPlanTestPointsSearchApiModelInquiryFilter'] = TestPlanTestPointsSearchApiModelInquiryFilter
     globals()['TestPlanTestPointsSearchApiModelModifiedDate'] = TestPlanTestPointsSearchApiModelModifiedDate
     globals()['TestPlanTestPointsSearchApiModelWorkItemCreatedDate'] = TestPlanTestPointsSearchApiModelWorkItemCreatedDate
     globals()['TestPlanTestPointsSearchApiModelWorkItemMedianDuration'] = TestPlanTestPointsSearchApiModelWorkItemMedianDuration
@@ -130,6 +132,7 @@ class TestPlanTestPointsAutoTestsRerunApiModelFilter(ModelComposed):
             'work_item_created_by_ids': ([str], none_type,),  # noqa: E501
             'work_item_modified_date': (TestPlanTestPointsSearchApiModelWorkItemModifiedDate,),  # noqa: E501
             'work_item_modified_by_ids': ([str], none_type,),  # noqa: E501
+            'inquiry_filter': (TestPlanTestPointsSearchApiModelInquiryFilter,),  # noqa: E501
         }
 
     @cached_property
@@ -161,6 +164,7 @@ class TestPlanTestPointsAutoTestsRerunApiModelFilter(ModelComposed):
         'work_item_created_by_ids': 'workItemCreatedByIds',  # noqa: E501
         'work_item_modified_date': 'workItemModifiedDate',  # noqa: E501
         'work_item_modified_by_ids': 'workItemModifiedByIds',  # noqa: E501
+        'inquiry_filter': 'inquiryFilter',  # noqa: E501
     }
 
     read_only_vars = {
@@ -225,6 +229,7 @@ class TestPlanTestPointsAutoTestsRerunApiModelFilter(ModelComposed):
             work_item_created_by_ids ([str], none_type): Specifies a work item creator IDs to search for. [optional]  # noqa: E501
             work_item_modified_date (TestPlanTestPointsSearchApiModelWorkItemModifiedDate): [optional]  # noqa: E501
             work_item_modified_by_ids ([str], none_type): Specifies a work item last editor IDs to search for. [optional]  # noqa: E501
+            inquiry_filter (TestPlanTestPointsSearchApiModelInquiryFilter): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -351,6 +356,7 @@ class TestPlanTestPointsAutoTestsRerunApiModelFilter(ModelComposed):
             work_item_created_by_ids ([str], none_type): Specifies a work item creator IDs to search for. [optional]  # noqa: E501
             work_item_modified_date (TestPlanTestPointsSearchApiModelWorkItemModifiedDate): [optional]  # noqa: E501
             work_item_modified_by_ids ([str], none_type): Specifies a work item last editor IDs to search for. [optional]  # noqa: E501
+            inquiry_filter (TestPlanTestPointsSearchApiModelInquiryFilter): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

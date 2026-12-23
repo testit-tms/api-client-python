@@ -78,11 +78,11 @@ class ApiV2ProjectsProjectIdSettingsAutotestsPostRequest(ModelComposed):
         },
         ('test_runs_retention_period_days',): {
             'inclusive_maximum': 1000,
-            'inclusive_minimum': 0,
+            'inclusive_minimum': 1,
         },
         ('max_active_test_runs_count',): {
             'inclusive_maximum': 10000,
-            'inclusive_minimum': 0,
+            'inclusive_minimum': 1,
         },
     }
 

@@ -888,6 +888,7 @@ with testit_api_client.ApiClient(configuration) as api_client:
             title="title_example",
             description="description_example",
             is_flaky=True,
+            layer=AutoTestCreateApiModelLayer(None),
             steps=[
                 AutoTestStepApiModel(
                     title="title_example",
@@ -2058,6 +2059,7 @@ with testit_api_client.ApiClient(configuration) as api_client:
             title="title_example",
             description="description_example",
             is_flaky=True,
+            layer=AutoTestCreateApiModelLayer(None),
             reset_layer=True,
             steps=[
                 AutoTestStepApiModel(

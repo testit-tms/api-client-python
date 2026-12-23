@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **tags** | **[str]** |  | 
 **attributes** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}** |  | 
 **is_automated** | **bool** |  | 
+**type** | [**WorkItemEntityTypeApiModel**](WorkItemEntityTypeApiModel.md) |  | 
 **name** | **str** |  | 
 **priority** | [**WorkItemPriority**](WorkItemPriority.md) |  | 
 **section** | [**TestPlanTestPointsWorkItemSearchApiResultSection**](TestPlanTestPointsWorkItemSearchApiResultSection.md) |  | 
