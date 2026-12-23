@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **postcondition_steps** | [**[StepModel]**](StepModel.md) | Set of postcondition steps that are executed after completing the main steps | 
 **iterations** | [**[IterationModel]**](IterationModel.md) | Associated iterations linked to the work item | 
 **auto_tests** | [**[AutoTestModel]**](AutoTestModel.md) | Automated tests associated with the work item | 
+**related_work_items** | [**[RelatedTestCaseApiModel]**](RelatedTestCaseApiModel.md) | Set of related test cases linked to the work item. If the current work item is manual test case, the field contains related auto test cases. If the current work item is auto test case, the field contains related manual test cases. | 
 **attachments** | [**[AttachmentModel]**](AttachmentModel.md) | Files attached to the work item | 
 **links** | [**[LinkModel]**](LinkModel.md) | Set of links related to the work item | 
 **external_issues** | [**[ExternalIssueApiResult]**](ExternalIssueApiResult.md) | Set of external issues related to the work item | 
@@ -35,8 +36,12 @@ Name | Type | Description | Notes
 **created_by_id** | **str** | Unique identifier of the work item creator | 
 **is_deleted** | **bool** | Indicates whether the work item is marked as deleted | 
 **description** | **str, none_type** | Description of the work item | [optional] 
+**must_be_approved** | **bool, none_type** | Indicates whether the work item has related manual tests with changes awaiting approval. Computed for auto test cases only; null for other work item types. | [optional] 
+**external_id** | **str, none_type** | External identifier of the work item from external systems | [optional] 
+**layer** | [**WorkItemApiResultLayer**](WorkItemApiResultLayer.md) |  | [optional] 
 **modified_date** | **datetime, none_type** | Modification date of the work item | [optional] 
 **modified_by_id** | **str, none_type** | Unique identifier of the work item modifier | [optional] 
+**namespace** | **str, none_type** | Full namespace of the work item | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

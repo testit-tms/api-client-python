@@ -35,6 +35,7 @@ def lazy_import():
     from testit_api_client.model.custom_attribute_change_model import CustomAttributeChangeModel
     from testit_api_client.model.period_view_model_changed_field_view_model import PeriodViewModelChangedFieldViewModel
     from testit_api_client.model.string_array_changed_field_view_model import StringArrayChangedFieldViewModel
+    from testit_api_client.model.string_changed_field_view_model import StringChangedFieldViewModel
     from testit_api_client.model.string_changed_field_with_diffs_view_model import StringChangedFieldWithDiffsViewModel
     from testit_api_client.model.test_plan_changed_fields_view_model import TestPlanChangedFieldsViewModel
     from testit_api_client.model.test_point_change_view_model_changed_field_view_model import TestPointChangeViewModelChangedFieldViewModel
@@ -45,6 +46,7 @@ def lazy_import():
     globals()['CustomAttributeChangeModel'] = CustomAttributeChangeModel
     globals()['PeriodViewModelChangedFieldViewModel'] = PeriodViewModelChangedFieldViewModel
     globals()['StringArrayChangedFieldViewModel'] = StringArrayChangedFieldViewModel
+    globals()['StringChangedFieldViewModel'] = StringChangedFieldViewModel
     globals()['StringChangedFieldWithDiffsViewModel'] = StringChangedFieldWithDiffsViewModel
     globals()['TestPlanChangedFieldsViewModel'] = TestPlanChangedFieldsViewModel
     globals()['TestPointChangeViewModelChangedFieldViewModel'] = TestPointChangeViewModelChangedFieldViewModel
@@ -117,6 +119,8 @@ class TestPlanChangeModelTestPlanChangedFields(ModelComposed):
             'test_results': (TestResultChangeViewModelChangedFieldViewModel,),  # noqa: E501
             'locking': (BooleanChangedFieldViewModel,),  # noqa: E501
             'has_automatic_duration_timer': (BooleanNullableChangedFieldViewModel,),  # noqa: E501
+            'url': (StringChangedFieldViewModel,),  # noqa: E501
+            'bind_defects_to_external_issue_enabled': (BooleanNullableChangedFieldViewModel,),  # noqa: E501
             'attributes': ({str: (CustomAttributeChangeModel,)}, none_type,),  # noqa: E501
         }
 
@@ -138,6 +142,8 @@ class TestPlanChangeModelTestPlanChangedFields(ModelComposed):
         'test_results': 'testResults',  # noqa: E501
         'locking': 'locking',  # noqa: E501
         'has_automatic_duration_timer': 'hasAutomaticDurationTimer',  # noqa: E501
+        'url': 'url',  # noqa: E501
+        'bind_defects_to_external_issue_enabled': 'bindDefectsToExternalIssueEnabled',  # noqa: E501
         'attributes': 'attributes',  # noqa: E501
     }
 
@@ -192,6 +198,8 @@ class TestPlanChangeModelTestPlanChangedFields(ModelComposed):
             test_results (TestResultChangeViewModelChangedFieldViewModel): [optional]  # noqa: E501
             locking (BooleanChangedFieldViewModel): [optional]  # noqa: E501
             has_automatic_duration_timer (BooleanNullableChangedFieldViewModel): [optional]  # noqa: E501
+            url (StringChangedFieldViewModel): [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (BooleanNullableChangedFieldViewModel): [optional]  # noqa: E501
             attributes ({str: (CustomAttributeChangeModel,)}, none_type): [optional]  # noqa: E501
         """
 
@@ -308,6 +316,8 @@ class TestPlanChangeModelTestPlanChangedFields(ModelComposed):
             test_results (TestResultChangeViewModelChangedFieldViewModel): [optional]  # noqa: E501
             locking (BooleanChangedFieldViewModel): [optional]  # noqa: E501
             has_automatic_duration_timer (BooleanNullableChangedFieldViewModel): [optional]  # noqa: E501
+            url (StringChangedFieldViewModel): [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (BooleanNullableChangedFieldViewModel): [optional]  # noqa: E501
             attributes ({str: (CustomAttributeChangeModel,)}, none_type): [optional]  # noqa: E501
         """
 

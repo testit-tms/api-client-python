@@ -33,11 +33,13 @@ def lazy_import():
     from testit_api_client.model.audit_api_result import AuditApiResult
     from testit_api_client.model.test_plan_test_points_search_api_result_created import TestPlanTestPointsSearchApiResultCreated
     from testit_api_client.model.test_plan_test_points_work_item_search_api_result_section import TestPlanTestPointsWorkItemSearchApiResultSection
+    from testit_api_client.model.work_item_entity_type_api_model import WorkItemEntityTypeApiModel
     from testit_api_client.model.work_item_priority import WorkItemPriority
     from testit_api_client.model.work_item_state import WorkItemState
     globals()['AuditApiResult'] = AuditApiResult
     globals()['TestPlanTestPointsSearchApiResultCreated'] = TestPlanTestPointsSearchApiResultCreated
     globals()['TestPlanTestPointsWorkItemSearchApiResultSection'] = TestPlanTestPointsWorkItemSearchApiResultSection
+    globals()['WorkItemEntityTypeApiModel'] = WorkItemEntityTypeApiModel
     globals()['WorkItemPriority'] = WorkItemPriority
     globals()['WorkItemState'] = WorkItemState
 
@@ -97,6 +99,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
             'tags': ([str],),  # noqa: E501
             'attributes': ({str: (bool, date, datetime, dict, float, int, list, str, none_type)},),  # noqa: E501
             'is_automated': (bool,),  # noqa: E501
+            'type': (WorkItemEntityTypeApiModel,),  # noqa: E501
             'name': (str,),  # noqa: E501
             'priority': (WorkItemPriority,),  # noqa: E501
             'section': (TestPlanTestPointsWorkItemSearchApiResultSection,),  # noqa: E501
@@ -122,6 +125,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
         'tags': 'tags',  # noqa: E501
         'attributes': 'attributes',  # noqa: E501
         'is_automated': 'isAutomated',  # noqa: E501
+        'type': 'type',  # noqa: E501
         'name': 'name',  # noqa: E501
         'priority': 'priority',  # noqa: E501
         'section': 'section',  # noqa: E501
@@ -139,7 +143,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, global_id, version_id, version_number, duration, state, tags, attributes, is_automated, name, priority, section, created, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, global_id, version_id, version_number, duration, state, tags, attributes, is_automated, type, name, priority, section, created, *args, **kwargs):  # noqa: E501
         """TestPlanTestPointsWorkItemSearchApiResult - a model defined in OpenAPI
 
         Args:
@@ -152,6 +156,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
             tags ([str]):
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_automated (bool):
+            type (WorkItemEntityTypeApiModel):
             name (str):
             priority (WorkItemPriority):
             section (TestPlanTestPointsWorkItemSearchApiResultSection):
@@ -232,6 +237,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
         self.tags = tags
         self.attributes = attributes
         self.is_automated = is_automated
+        self.type = type
         self.name = name
         self.priority = priority
         self.section = section
@@ -256,7 +262,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, global_id, version_id, version_number, duration, state, tags, attributes, is_automated, name, priority, section, created, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, global_id, version_id, version_number, duration, state, tags, attributes, is_automated, type, name, priority, section, created, *args, **kwargs):  # noqa: E501
         """TestPlanTestPointsWorkItemSearchApiResult - a model defined in OpenAPI
 
         Args:
@@ -269,6 +275,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
             tags ([str]):
             attributes ({str: (bool, date, datetime, dict, float, int, list, str, none_type)}):
             is_automated (bool):
+            type (WorkItemEntityTypeApiModel):
             name (str):
             priority (WorkItemPriority):
             section (TestPlanTestPointsWorkItemSearchApiResultSection):
@@ -347,6 +354,7 @@ class TestPlanTestPointsWorkItemSearchApiResult(ModelNormal):
         self.tags = tags
         self.attributes = attributes
         self.is_automated = is_automated
+        self.type = type
         self.name = name
         self.priority = priority
         self.section = section

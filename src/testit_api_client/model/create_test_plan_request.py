@@ -117,6 +117,8 @@ class CreateTestPlanRequest(ModelComposed):
             'build': (str, none_type,),  # noqa: E501
             'product_name': (str, none_type,),  # noqa: E501
             'has_automatic_duration_timer': (bool, none_type,),  # noqa: E501
+            'url': (str, none_type,),  # noqa: E501
+            'bind_defects_to_external_issue_enabled': (bool, none_type,),  # noqa: E501
             'test_suite': (TestSuiteTestPlanApiModel,),  # noqa: E501
         }
 
@@ -136,6 +138,8 @@ class CreateTestPlanRequest(ModelComposed):
         'build': 'build',  # noqa: E501
         'product_name': 'productName',  # noqa: E501
         'has_automatic_duration_timer': 'hasAutomaticDurationTimer',  # noqa: E501
+        'url': 'url',  # noqa: E501
+        'bind_defects_to_external_issue_enabled': 'bindDefectsToExternalIssueEnabled',  # noqa: E501
         'test_suite': 'testSuite',  # noqa: E501
     }
 
@@ -188,6 +192,8 @@ class CreateTestPlanRequest(ModelComposed):
             build (str, none_type): Build of the application on which test plan is executed. [optional]  # noqa: E501
             product_name (str, none_type): Name of the testing product. [optional]  # noqa: E501
             has_automatic_duration_timer (bool, none_type): Boolean flag defines if test plan has automatic duration timer. [optional]  # noqa: E501
+            url (str, none_type): Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.. [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.. [optional]  # noqa: E501
             test_suite (TestSuiteTestPlanApiModel): [optional]  # noqa: E501
         """
 
@@ -302,6 +308,8 @@ class CreateTestPlanRequest(ModelComposed):
             build (str, none_type): Build of the application on which test plan is executed. [optional]  # noqa: E501
             product_name (str, none_type): Name of the testing product. [optional]  # noqa: E501
             has_automatic_duration_timer (bool, none_type): Boolean flag defines if test plan has automatic duration timer. [optional]  # noqa: E501
+            url (str, none_type): Url of the task-tracker issue linked to the test plan. Null creates the test plan without a link.. [optional]  # noqa: E501
+            bind_defects_to_external_issue_enabled (bool, none_type): Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.. [optional]  # noqa: E501
             test_suite (TestSuiteTestPlanApiModel): [optional]  # noqa: E501
         """
 

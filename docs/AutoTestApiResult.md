@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **title** | **str, none_type** |  | [optional] 
 **description** | **str, none_type** |  | [optional] 
 **external_key** | **str, none_type** |  | [optional] 
+**auto_test_case_global_id** | **int, none_type** | Global identifier of the auto test case work item linked with the autotest | [optional] 
 **modified_date** | **datetime, none_type** |  | [optional] 
 **modified_by_id** | **str, none_type** |  | [optional] 
 **last_test_run_id** | **str, none_type** |  | [optional] 

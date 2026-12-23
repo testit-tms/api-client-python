@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **work_item_created_by_ids** | **[str], none_type** | Specifies a work item creator IDs to search for | [optional] 
 **work_item_modified_date** | [**TestPlanTestPointsSearchApiModelWorkItemModifiedDate**](TestPlanTestPointsSearchApiModelWorkItemModifiedDate.md) |  | [optional] 
 **work_item_modified_by_ids** | **[str], none_type** | Specifies a work item last editor IDs to search for | [optional] 
+**inquiry_filter** | [**TestPlanTestPointsSearchApiModelInquiryFilter**](TestPlanTestPointsSearchApiModelInquiryFilter.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

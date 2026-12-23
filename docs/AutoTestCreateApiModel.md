@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **title** | **str, none_type** | Name of the autotest in autotest&#39;s card | [optional] 
 **description** | **str, none_type** | Description of the autotest in autotest&#39;s card | [optional] 
 **is_flaky** | **bool, none_type** | Indicates if the autotest is marked as flaky | [optional] 
+**layer** | [**AutoTestCreateApiModelLayer**](AutoTestCreateApiModelLayer.md) |  | [optional] 
 **steps** | [**[AutoTestStepApiModel], none_type**](AutoTestStepApiModel.md) | Collection of the autotest steps | [optional] 
 **setup** | [**[AutoTestStepApiModel], none_type**](AutoTestStepApiModel.md) | Collection of the autotest setup steps | [optional] 
 **teardown** | [**[AutoTestStepApiModel], none_type**](AutoTestStepApiModel.md) | Collection of the autotest teardown steps | [optional] 

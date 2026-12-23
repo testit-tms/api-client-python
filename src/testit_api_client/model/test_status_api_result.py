@@ -113,11 +113,11 @@ class TestStatusApiResult(ModelNormal):
         """TestStatusApiResult - a model defined in OpenAPI
 
         Args:
-            id (str):
-            name (str):
+            id (str): Identifier of the test status.
+            name (str): Name of the test status.
             type (TestStatusApiType):
-            is_system (bool):
-            code (str):
+            is_system (bool): Indicates whether the test status is a system one.
+            code (str): Code of the test status.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -150,7 +150,7 @@ class TestStatusApiResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            description (str, none_type): [optional]  # noqa: E501
+            description (str, none_type): Description of the test status.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -211,11 +211,11 @@ class TestStatusApiResult(ModelNormal):
         """TestStatusApiResult - a model defined in OpenAPI
 
         Args:
-            id (str):
-            name (str):
+            id (str): Identifier of the test status.
+            name (str): Name of the test status.
             type (TestStatusApiType):
-            is_system (bool):
-            code (str):
+            is_system (bool): Indicates whether the test status is a system one.
+            code (str): Code of the test status.
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -248,7 +248,7 @@ class TestStatusApiResult(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            description (str, none_type): [optional]  # noqa: E501
+            description (str, none_type): Description of the test status.. [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

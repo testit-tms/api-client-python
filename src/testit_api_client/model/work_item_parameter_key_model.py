@@ -76,6 +76,7 @@ class WorkItemParameterKeyModel(ModelNormal):
         """
         return {
             'id': (str,),  # noqa: E501
+            'is_deleted': (bool,),  # noqa: E501
         }
 
     @cached_property
@@ -85,6 +86,7 @@ class WorkItemParameterKeyModel(ModelNormal):
 
     attribute_map = {
         'id': 'id',  # noqa: E501
+        'is_deleted': 'isDeleted',  # noqa: E501
     }
 
     read_only_vars = {
@@ -94,11 +96,12 @@ class WorkItemParameterKeyModel(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, id, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, id, is_deleted, *args, **kwargs):  # noqa: E501
         """WorkItemParameterKeyModel - a model defined in OpenAPI
 
         Args:
             id (str):
+            is_deleted (bool): Indicates that the parameter is deleted
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -163,6 +166,7 @@ class WorkItemParameterKeyModel(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.is_deleted = is_deleted
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -183,11 +187,12 @@ class WorkItemParameterKeyModel(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, id, *args, **kwargs):  # noqa: E501
+    def __init__(self, id, is_deleted, *args, **kwargs):  # noqa: E501
         """WorkItemParameterKeyModel - a model defined in OpenAPI
 
         Args:
             id (str):
+            is_deleted (bool): Indicates that the parameter is deleted
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -250,6 +255,7 @@ class WorkItemParameterKeyModel(ModelNormal):
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
         self.id = id
+        self.is_deleted = is_deleted
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

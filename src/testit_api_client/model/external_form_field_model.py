@@ -75,20 +75,20 @@ class ExternalFormFieldModel(ModelNormal):
                 and the value is attribute type.
         """
         return {
+            'default_value': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'is_custom_value_allowed': (bool,),  # noqa: E501
+            'min': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
+            'max': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'field_id': (str, none_type,),  # noqa: E501
             'field_name': (str, none_type,),  # noqa: E501
             'help_text': (str, none_type,),  # noqa: E501
             'type': (str, none_type,),  # noqa: E501
             'array_values_type': (str, none_type,),  # noqa: E501
-            'default_value': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'auto_complete_url': (str, none_type,),  # noqa: E501
             'control_type': (str, none_type,),  # noqa: E501
             'min_length': (float, none_type,),  # noqa: E501
             'max_length': (float, none_type,),  # noqa: E501
             'is_required': (bool, none_type,),  # noqa: E501
-            'min': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
-            'max': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -97,20 +97,20 @@ class ExternalFormFieldModel(ModelNormal):
 
 
     attribute_map = {
+        'default_value': 'defaultValue',  # noqa: E501
         'is_custom_value_allowed': 'isCustomValueAllowed',  # noqa: E501
+        'min': 'min',  # noqa: E501
+        'max': 'max',  # noqa: E501
         'field_id': 'fieldId',  # noqa: E501
         'field_name': 'fieldName',  # noqa: E501
         'help_text': 'helpText',  # noqa: E501
         'type': 'type',  # noqa: E501
         'array_values_type': 'arrayValuesType',  # noqa: E501
-        'default_value': 'defaultValue',  # noqa: E501
         'auto_complete_url': 'autoCompleteUrl',  # noqa: E501
         'control_type': 'controlType',  # noqa: E501
         'min_length': 'minLength',  # noqa: E501
         'max_length': 'maxLength',  # noqa: E501
         'is_required': 'isRequired',  # noqa: E501
-        'min': 'min',  # noqa: E501
-        'max': 'max',  # noqa: E501
     }
 
     read_only_vars = {
@@ -120,11 +120,14 @@ class ExternalFormFieldModel(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, is_custom_value_allowed, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, default_value, is_custom_value_allowed, min, max, *args, **kwargs):  # noqa: E501
         """ExternalFormFieldModel - a model defined in OpenAPI
 
         Args:
+            default_value (bool, date, datetime, dict, float, int, list, str, none_type):
             is_custom_value_allowed (bool):
+            min (bool, date, datetime, dict, float, int, list, str, none_type):
+            max (bool, date, datetime, dict, float, int, list, str, none_type):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -162,14 +165,11 @@ class ExternalFormFieldModel(ModelNormal):
             help_text (str, none_type): [optional]  # noqa: E501
             type (str, none_type): [optional]  # noqa: E501
             array_values_type (str, none_type): [optional]  # noqa: E501
-            default_value (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             auto_complete_url (str, none_type): [optional]  # noqa: E501
             control_type (str, none_type): [optional]  # noqa: E501
             min_length (float, none_type): [optional]  # noqa: E501
             max_length (float, none_type): [optional]  # noqa: E501
             is_required (bool, none_type): [optional]  # noqa: E501
-            min (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
-            max (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -201,7 +201,10 @@ class ExternalFormFieldModel(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.default_value = default_value
         self.is_custom_value_allowed = is_custom_value_allowed
+        self.min = min
+        self.max = max
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \
@@ -222,11 +225,14 @@ class ExternalFormFieldModel(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, is_custom_value_allowed, *args, **kwargs):  # noqa: E501
+    def __init__(self, default_value, is_custom_value_allowed, min, max, *args, **kwargs):  # noqa: E501
         """ExternalFormFieldModel - a model defined in OpenAPI
 
         Args:
+            default_value (bool, date, datetime, dict, float, int, list, str, none_type):
             is_custom_value_allowed (bool):
+            min (bool, date, datetime, dict, float, int, list, str, none_type):
+            max (bool, date, datetime, dict, float, int, list, str, none_type):
 
         Keyword Args:
             _check_type (bool): if True, values for parameters in openapi_types
@@ -264,14 +270,11 @@ class ExternalFormFieldModel(ModelNormal):
             help_text (str, none_type): [optional]  # noqa: E501
             type (str, none_type): [optional]  # noqa: E501
             array_values_type (str, none_type): [optional]  # noqa: E501
-            default_value (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
             auto_complete_url (str, none_type): [optional]  # noqa: E501
             control_type (str, none_type): [optional]  # noqa: E501
             min_length (float, none_type): [optional]  # noqa: E501
             max_length (float, none_type): [optional]  # noqa: E501
             is_required (bool, none_type): [optional]  # noqa: E501
-            min (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
-            max (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -301,7 +304,10 @@ class ExternalFormFieldModel(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.default_value = default_value
         self.is_custom_value_allowed = is_custom_value_allowed
+        self.min = min
+        self.max = max
         for var_name, var_value in kwargs.items():
             if var_name not in self.attribute_map and \
                         self._configuration is not None and \

@@ -273,8 +273,8 @@ configuration.api_key['Identity.Application'] = 'YOUR_API_KEY'
 with testit_api_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = parameters_api.ParametersApi(api_client)
-    parameter_key_ids = [
-        "parameterKeyIds_example",
+    work_item_parameter_ids = [
+        "workItemParameterIds_example",
     ] # [str] |  (optional)
     name = "name_example" # str |  (optional)
     is_deleted = True # bool |  (optional)
@@ -291,7 +291,7 @@ with testit_api_client.ApiClient(configuration) as api_client:
     # and optional values
     try:
         # Get parameters as group
-        api_response = api_instance.api_v2_parameters_groups_get(parameter_key_ids=parameter_key_ids, name=name, is_deleted=is_deleted, project_ids=project_ids, skip=skip, take=take, order_by=order_by, search_field=search_field, search_value=search_value)
+        api_response = api_instance.api_v2_parameters_groups_get(work_item_parameter_ids=work_item_parameter_ids, name=name, is_deleted=is_deleted, project_ids=project_ids, skip=skip, take=take, order_by=order_by, search_field=search_field, search_value=search_value)
         pprint(api_response)
     except testit_api_client.ApiException as e:
         print("Exception when calling ParametersApi->api_v2_parameters_groups_get: %s\n" % e)
@@ -302,7 +302,7 @@ with testit_api_client.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **parameter_key_ids** | **[str]**|  | [optional]
+ **work_item_parameter_ids** | **[str]**|  | [optional]
  **name** | **str**|  | [optional]
  **is_deleted** | **bool**|  | [optional]
  **project_ids** | [**[str, none_type]**](str, none_type.md)|  | [optional]

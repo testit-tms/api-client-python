@@ -30,8 +30,10 @@ from testit_api_client.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from testit_api_client.model.layer_source import LayerSource
     from testit_api_client.model.test_plan_test_points_search_api_model_work_item_created_date import TestPlanTestPointsSearchApiModelWorkItemCreatedDate
     from testit_api_client.model.test_plan_test_points_search_api_model_work_item_modified_date import TestPlanTestPointsSearchApiModelWorkItemModifiedDate
+    from testit_api_client.model.test_suite_work_items_search_model_inquiry_filter import TestSuiteWorkItemsSearchModelInquiryFilter
     from testit_api_client.model.test_suite_work_items_search_model_median_duration import TestSuiteWorkItemsSearchModelMedianDuration
     from testit_api_client.model.work_item_filter_api_model_duration import WorkItemFilterApiModelDuration
     from testit_api_client.model.work_item_filter_api_model_external_metadata import WorkItemFilterApiModelExternalMetadata
@@ -40,8 +42,10 @@ def lazy_import():
     from testit_api_client.model.work_item_source_type_model import WorkItemSourceTypeModel
     from testit_api_client.model.work_item_states import WorkItemStates
     from testit_api_client.model.work_item_type_model import WorkItemTypeModel
+    globals()['LayerSource'] = LayerSource
     globals()['TestPlanTestPointsSearchApiModelWorkItemCreatedDate'] = TestPlanTestPointsSearchApiModelWorkItemCreatedDate
     globals()['TestPlanTestPointsSearchApiModelWorkItemModifiedDate'] = TestPlanTestPointsSearchApiModelWorkItemModifiedDate
+    globals()['TestSuiteWorkItemsSearchModelInquiryFilter'] = TestSuiteWorkItemsSearchModelInquiryFilter
     globals()['TestSuiteWorkItemsSearchModelMedianDuration'] = TestSuiteWorkItemsSearchModelMedianDuration
     globals()['WorkItemFilterApiModelDuration'] = WorkItemFilterApiModelDuration
     globals()['WorkItemFilterApiModelExternalMetadata'] = WorkItemFilterApiModelExternalMetadata
@@ -96,6 +100,8 @@ class WorkItemFilterApiModel(ModelNormal):
         },
         ('section_ids',): {
         },
+        ('namespace_ids',): {
+        },
         ('created_by_ids',): {
         },
         ('modified_by_ids',): {
@@ -115,6 +121,8 @@ class WorkItemFilterApiModel(ModelNormal):
         ('auto_test_ids',): {
         },
         ('layers',): {
+        },
+        ('layer_sources',): {
         },
     }
 
@@ -144,6 +152,7 @@ class WorkItemFilterApiModel(ModelNormal):
             'attributes': ({str: ([str], none_type)}, none_type,),  # noqa: E501
             'is_deleted': (bool, none_type,),  # noqa: E501
             'section_ids': ([str], none_type,),  # noqa: E501
+            'namespace_ids': ([str], none_type,),  # noqa: E501
             'created_by_ids': ([str], none_type,),  # noqa: E501
             'modified_by_ids': ([str], none_type,),  # noqa: E501
             'states': ([WorkItemStates], none_type,),  # noqa: E501
@@ -162,6 +171,10 @@ class WorkItemFilterApiModel(ModelNormal):
             'links': (WorkItemFilterApiModelLinks,),  # noqa: E501
             'external_metadata': (WorkItemFilterApiModelExternalMetadata,),  # noqa: E501
             'layers': ([str], none_type,),  # noqa: E501
+            'layer_sources': ([LayerSource], none_type,),  # noqa: E501
+            'external_id': (str, none_type,),  # noqa: E501
+            'parameter_names': ([str], none_type,),  # noqa: E501
+            'inquiry_filter': (TestSuiteWorkItemsSearchModelInquiryFilter,),  # noqa: E501
         }
 
     @cached_property
@@ -180,6 +193,7 @@ class WorkItemFilterApiModel(ModelNormal):
         'attributes': 'attributes',  # noqa: E501
         'is_deleted': 'isDeleted',  # noqa: E501
         'section_ids': 'sectionIds',  # noqa: E501
+        'namespace_ids': 'namespaceIds',  # noqa: E501
         'created_by_ids': 'createdByIds',  # noqa: E501
         'modified_by_ids': 'modifiedByIds',  # noqa: E501
         'states': 'states',  # noqa: E501
@@ -198,6 +212,10 @@ class WorkItemFilterApiModel(ModelNormal):
         'links': 'links',  # noqa: E501
         'external_metadata': 'externalMetadata',  # noqa: E501
         'layers': 'layers',  # noqa: E501
+        'layer_sources': 'layerSources',  # noqa: E501
+        'external_id': 'externalId',  # noqa: E501
+        'parameter_names': 'parameterNames',  # noqa: E501
+        'inquiry_filter': 'inquiryFilter',  # noqa: E501
     }
 
     read_only_vars = {
@@ -251,6 +269,7 @@ class WorkItemFilterApiModel(ModelNormal):
             attributes ({str: ([str], none_type)}, none_type): Custom attributes of work item. [optional]  # noqa: E501
             is_deleted (bool, none_type): Is result must consist of only actual/deleted work items. [optional]  # noqa: E501
             section_ids ([str], none_type): Collection of section identifiers. [optional]  # noqa: E501
+            namespace_ids ([str], none_type): Collection of namespace identifiers. [optional]  # noqa: E501
             created_by_ids ([str], none_type): Collection of identifiers of users who created work item. [optional]  # noqa: E501
             modified_by_ids ([str], none_type): Collection of identifiers of users who applied last modification to work item. [optional]  # noqa: E501
             states ([WorkItemStates], none_type): Collection of states of work item. [optional]  # noqa: E501
@@ -269,6 +288,10 @@ class WorkItemFilterApiModel(ModelNormal):
             links (WorkItemFilterApiModelLinks): [optional]  # noqa: E501
             external_metadata (WorkItemFilterApiModelExternalMetadata): [optional]  # noqa: E501
             layers ([str], none_type): Specifies auto test case layers to search for. [optional]  # noqa: E501
+            layer_sources ([LayerSource], none_type): Specifies list of auto test case layer sources to search for. [optional]  # noqa: E501
+            external_id (str, none_type): External identifier of the work item. [optional]  # noqa: E501
+            parameter_names ([str], none_type): Collection of work item parameter names to search for. [optional]  # noqa: E501
+            inquiry_filter (TestSuiteWorkItemsSearchModelInquiryFilter): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -364,6 +387,7 @@ class WorkItemFilterApiModel(ModelNormal):
             attributes ({str: ([str], none_type)}, none_type): Custom attributes of work item. [optional]  # noqa: E501
             is_deleted (bool, none_type): Is result must consist of only actual/deleted work items. [optional]  # noqa: E501
             section_ids ([str], none_type): Collection of section identifiers. [optional]  # noqa: E501
+            namespace_ids ([str], none_type): Collection of namespace identifiers. [optional]  # noqa: E501
             created_by_ids ([str], none_type): Collection of identifiers of users who created work item. [optional]  # noqa: E501
             modified_by_ids ([str], none_type): Collection of identifiers of users who applied last modification to work item. [optional]  # noqa: E501
             states ([WorkItemStates], none_type): Collection of states of work item. [optional]  # noqa: E501
@@ -382,6 +406,10 @@ class WorkItemFilterApiModel(ModelNormal):
             links (WorkItemFilterApiModelLinks): [optional]  # noqa: E501
             external_metadata (WorkItemFilterApiModelExternalMetadata): [optional]  # noqa: E501
             layers ([str], none_type): Specifies auto test case layers to search for. [optional]  # noqa: E501
+            layer_sources ([LayerSource], none_type): Specifies list of auto test case layer sources to search for. [optional]  # noqa: E501
+            external_id (str, none_type): External identifier of the work item. [optional]  # noqa: E501
+            parameter_names ([str], none_type): Collection of work item parameter names to search for. [optional]  # noqa: E501
+            inquiry_filter (TestSuiteWorkItemsSearchModelInquiryFilter): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

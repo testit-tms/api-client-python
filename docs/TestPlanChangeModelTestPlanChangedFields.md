@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **test_results** | [**TestResultChangeViewModelChangedFieldViewModel**](TestResultChangeViewModelChangedFieldViewModel.md) |  | [optional] 
 **locking** | [**BooleanChangedFieldViewModel**](BooleanChangedFieldViewModel.md) |  | [optional] 
 **has_automatic_duration_timer** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
+**url** | [**StringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  | [optional] 
+**bind_defects_to_external_issue_enabled** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
 **attributes** | [**{str: (CustomAttributeChangeModel,)}, none_type**](CustomAttributeChangeModel.md) |  | [optional] 
 **any string name** | **bool, date, datetime, dict, float, int, list, str, none_type** | any string name can be used but the value must be the correct type | [optional]
 

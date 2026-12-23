@@ -160,7 +160,7 @@ class ParametersApi(object):
             },
             params_map={
                 'all': [
-                    'parameter_key_ids',
+                    'work_item_parameter_ids',
                     'name',
                     'is_deleted',
                     'project_ids',
@@ -176,19 +176,19 @@ class ParametersApi(object):
                 'enum': [
                 ],
                 'validation': [
-                    'parameter_key_ids',
+                    'work_item_parameter_ids',
                 ]
             },
             root_map={
                 'validations': {
-                    ('parameter_key_ids',): {
+                    ('work_item_parameter_ids',): {
 
                     },
                 },
                 'allowed_values': {
                 },
                 'openapi_types': {
-                    'parameter_key_ids':
+                    'work_item_parameter_ids':
                         ([str],),
                     'name':
                         (str,),
@@ -208,7 +208,7 @@ class ParametersApi(object):
                         (str,),
                 },
                 'attribute_map': {
-                    'parameter_key_ids': 'parameterKeyIds',
+                    'work_item_parameter_ids': 'workItemParameterIds',
                     'name': 'name',
                     'is_deleted': 'isDeleted',
                     'project_ids': 'projectIds',
@@ -219,7 +219,7 @@ class ParametersApi(object):
                     'search_value': 'SearchValue',
                 },
                 'location_map': {
-                    'parameter_key_ids': 'query',
+                    'work_item_parameter_ids': 'query',
                     'name': 'query',
                     'is_deleted': 'query',
                     'project_ids': 'query',
@@ -230,7 +230,7 @@ class ParametersApi(object):
                     'search_value': 'query',
                 },
                 'collection_format_map': {
-                    'parameter_key_ids': 'multi',
+                    'work_item_parameter_ids': 'multi',
                     'project_ids': 'multi',
                 }
             },
@@ -1138,7 +1138,7 @@ class ParametersApi(object):
 
 
         Keyword Args:
-            parameter_key_ids ([str]): [optional]
+            work_item_parameter_ids ([str]): [optional]
             name (str): [optional]
             is_deleted (bool): [optional]
             project_ids ([str, none_type]): [optional]

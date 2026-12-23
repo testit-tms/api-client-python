@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **priority** | [**WorkItemPriorityModel**](WorkItemPriorityModel.md) |  | 
 **source_type** | [**WorkItemSourceTypeModel**](WorkItemSourceTypeModel.md) |  | 
 **is_deleted** | **bool** | Flag determining whether Work Item is deleted | 
-**iterations** | [**[IterationApiResult]**](IterationApiResult.md) | Set of iterations related to Work Item | 
+**iterations** | [**[IterationApiResult]**](IterationApiResult.md) | Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. | 
 **links** | [**[LinkShortApiResult]**](LinkShortApiResult.md) | Set of links related to Work Item | 
 **median_duration** | **int, none_type** | Work Item median duration | [optional] 
 **attributes** | **{str: (bool, date, datetime, dict, float, int, list, str, none_type)}, none_type** | Work Item attributes | [optional] 

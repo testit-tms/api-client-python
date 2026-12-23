@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **locked_date** | **datetime, none_type** |  | [optional] 
 **locked_by_id** | **str, none_type** |  | [optional] 
 **tags** | [**[TagModel], none_type**](TagModel.md) |  | [optional] 
+**url** | **str, none_type** |  | [optional] 
+**bind_defects_to_external_issue_enabled** | **bool, none_type** | Null does not change the setting, false disables the linking | [optional] 
 **start_date** | **datetime, none_type** | Used for analytics | [optional] 
 **end_date** | **datetime, none_type** | Used for analytics | [optional] 
 **description** | **str, none_type** |  | [optional] 

@@ -30,6 +30,7 @@ from testit_api_client.exceptions import ApiAttributeError
 
 
 def lazy_import():
+    from testit_api_client.model.related_work_item_change_view_model_array_changed_field_view_model import RelatedWorkItemChangeViewModelArrayChangedFieldViewModel
     from testit_api_client.model.string_changed_field_with_diffs_view_model import StringChangedFieldWithDiffsViewModel
     from testit_api_client.model.work_item_changed_attribute_view_model import WorkItemChangedAttributeViewModel
     from testit_api_client.model.work_item_changed_fields_view_model import WorkItemChangedFieldsViewModel
@@ -44,6 +45,7 @@ def lazy_import():
     from testit_api_client.model.work_item_changed_fields_view_model_state import WorkItemChangedFieldsViewModelState
     from testit_api_client.model.work_item_changed_fields_view_model_steps import WorkItemChangedFieldsViewModelSteps
     from testit_api_client.model.work_item_changed_fields_view_model_tags import WorkItemChangedFieldsViewModelTags
+    globals()['RelatedWorkItemChangeViewModelArrayChangedFieldViewModel'] = RelatedWorkItemChangeViewModelArrayChangedFieldViewModel
     globals()['StringChangedFieldWithDiffsViewModel'] = StringChangedFieldWithDiffsViewModel
     globals()['WorkItemChangedAttributeViewModel'] = WorkItemChangedAttributeViewModel
     globals()['WorkItemChangedFieldsViewModel'] = WorkItemChangedFieldsViewModel
@@ -134,6 +136,7 @@ class WorkItemChangeModelWorkItemChangedFields(ModelComposed):
             'parent_id': (WorkItemChangedFieldsViewModelParentId,),  # noqa: E501
             'name': (StringChangedFieldWithDiffsViewModel,),  # noqa: E501
             'description': (StringChangedFieldWithDiffsViewModel,),  # noqa: E501
+            'related_work_items': (RelatedWorkItemChangeViewModelArrayChangedFieldViewModel,),  # noqa: E501
         }
 
     @cached_property
@@ -163,6 +166,7 @@ class WorkItemChangeModelWorkItemChangedFields(ModelComposed):
         'parent_id': 'parentId',  # noqa: E501
         'name': 'name',  # noqa: E501
         'description': 'description',  # noqa: E501
+        'related_work_items': 'relatedWorkItems',  # noqa: E501
     }
 
     read_only_vars = {
@@ -225,6 +229,7 @@ class WorkItemChangeModelWorkItemChangedFields(ModelComposed):
                                 _visited_composed_classes = (Animal,)
             name (StringChangedFieldWithDiffsViewModel): [optional]  # noqa: E501
             description (StringChangedFieldWithDiffsViewModel): [optional]  # noqa: E501
+            related_work_items (RelatedWorkItemChangeViewModelArrayChangedFieldViewModel): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -349,6 +354,7 @@ class WorkItemChangeModelWorkItemChangedFields(ModelComposed):
                                 _visited_composed_classes = (Animal,)
             name (StringChangedFieldWithDiffsViewModel): [optional]  # noqa: E501
             description (StringChangedFieldWithDiffsViewModel): [optional]  # noqa: E501
+            related_work_items (RelatedWorkItemChangeViewModelArrayChangedFieldViewModel): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)

@@ -80,9 +80,9 @@ class WorkItemGroupModel(ModelNormal):
         """
         lazy_import()
         return {
+            'key': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
             'size': (int,),  # noqa: E501
             'work_items': ([WorkItemShortModel],),  # noqa: E501
-            'key': (bool, date, datetime, dict, float, int, list, str, none_type,),  # noqa: E501
         }
 
     @cached_property
@@ -91,9 +91,9 @@ class WorkItemGroupModel(ModelNormal):
 
 
     attribute_map = {
+        'key': 'key',  # noqa: E501
         'size': 'size',  # noqa: E501
         'work_items': 'workItems',  # noqa: E501
-        'key': 'key',  # noqa: E501
     }
 
     read_only_vars = {
@@ -103,10 +103,11 @@ class WorkItemGroupModel(ModelNormal):
 
     @classmethod
     @convert_js_args_to_python_args
-    def _from_openapi_data(cls, size, work_items, *args, **kwargs):  # noqa: E501
+    def _from_openapi_data(cls, key, size, work_items, *args, **kwargs):  # noqa: E501
         """WorkItemGroupModel - a model defined in OpenAPI
 
         Args:
+            key (bool, date, datetime, dict, float, int, list, str, none_type):
             size (int):
             work_items ([WorkItemShortModel]):
 
@@ -141,7 +142,6 @@ class WorkItemGroupModel(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            key (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -173,6 +173,7 @@ class WorkItemGroupModel(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.key = key
         self.size = size
         self.work_items = work_items
         for var_name, var_value in kwargs.items():
@@ -195,10 +196,11 @@ class WorkItemGroupModel(ModelNormal):
     ])
 
     @convert_js_args_to_python_args
-    def __init__(self, size, work_items, *args, **kwargs):  # noqa: E501
+    def __init__(self, key, size, work_items, *args, **kwargs):  # noqa: E501
         """WorkItemGroupModel - a model defined in OpenAPI
 
         Args:
+            key (bool, date, datetime, dict, float, int, list, str, none_type):
             size (int):
             work_items ([WorkItemShortModel]):
 
@@ -233,7 +235,6 @@ class WorkItemGroupModel(ModelNormal):
                                 Animal class but this time we won't travel
                                 through its discriminator because we passed in
                                 _visited_composed_classes = (Animal,)
-            key (bool, date, datetime, dict, float, int, list, str, none_type): [optional]  # noqa: E501
         """
 
         _check_type = kwargs.pop('_check_type', True)
@@ -263,6 +264,7 @@ class WorkItemGroupModel(ModelNormal):
         self._configuration = _configuration
         self._visited_composed_classes = _visited_composed_classes + (self.__class__,)
 
+        self.key = key
         self.size = size
         self.work_items = work_items
         for var_name, var_value in kwargs.items():
